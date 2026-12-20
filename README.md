@@ -1,141 +1,97 @@
-# MentalHealthStudentPortal
-*by Carvalheira, Ricardo; Min, James; Patel, Mihir*
+# Mental Health Student Portal
 
+A check-in portal for students and a queue for counselors. A student answers the PHQ-9, the GAD-7, the four TAPS-1 questions about substances, two statements about AI and other habits (from alcohol to prediction markets, loot boxes, day trading and dating apps) and an optional box for anything else, sees the result first, and decides whether the counseling staff may see it. Only the check-ins that students share reach the staff queue, where they are sorted by a suggested urgency.
 
-## 1. Problem
-The problem that our project aims to address is the lack of mental health support resources in schools. As reported by Delray Beach Psychiatrists, a significant percentage of schools do not have counselors, school psychologists, or social workers on staff to provide support to students who may be experiencing mental health challenges. With the increasing number of mental health issues among students, it is essential to provide a system that can help schools manage and track the mental health of their students effectively. Many schools do not have a system to accomplish that in place to address these concerns in a timely manner. 
+Answers that need a closer look lead to short follow-up questions from tested scales: the C-SSRS screener after the last PHQ-9 question, TAPS-2 after a positive TAPS-1 answer, and four questions based on ICD-11 for every habit the student ticked. What students write is coded into topics with a risk tier, a resource need and the matching CLICC concerns, and the student can mark any topic as "not what I meant" before it counts. Text about being pushed into crime or violence, or about hurting someone, is treated as the most urgent kind, and the portal still never sends anything anywhere on its own: it asks the student, offers contact the same day with one button, and says what stays confidential.
 
-## 2. Motivation
-This lack of resources can leave students without access to the care they need, potentially exacerbating their mental health issues and impacting their academic performance. Public institutions can utilize our system to collect mental health surveys and gain insights into the overall health of the student body. This information can help schools identify and prioritize the most pressing issues and allocate resources effectively.
+After sharing, the student sees when to expect contact, the only number and email the counselors use, and how to tell a real call from a scam. When a counselor takes the case, the student gets a notification with the counselor's name and a call-back code that the counselor says at the start of the call. A student can ask for a counselor of a certain gender or one who speaks their language. The community page suggests groups, lines and a short note on what to do now, from the answers or from a few words the student types, with the typo tolerant word matching of dotMate. Sexual wellness (STIs and herpes, HIV testing and PrEP, a possible HIV exposure, sexual assault and consent, dating and relationship violence) is one of its areas. The staff have a trends page with counts where anything from 1 to 9 is hidden.
 
-## 3. Features
-The system being designed allows students to register and take mental health assessments,
-after which they will be assigned to a mental health volunteer for further support. The system allows students to track their visits and compare past surveys, and volunteers to create records and provide direct assistance. The data structures are searchable and filterable, allowing for easy input and retrieval of patient data. However, the system's goal is not to provide diagnoses but rather connect students to
-necessary resources and check self-progress, as diagnoses require trained and empathetic professionals:
+The first version was a data structures course project at the University of Florida by Ricardo Carvalheira, James Min and Mihir Patel (2023), with a hash table and a B-tree that were written by hand. This version keeps the Flask code base and the idea, and fills in what the original README promised and the code never did. The portal now reads its records from SQLite only. The course data structures and their benchmarks live in `bench/`, and the saved results are on the Benchmarks page of the app, next to Screening math in the top bar, as the benchmarks were part of the original app. The long explanation, with the research and the benchmarks, is in the post at https://mihirp161.pages.dev/posts/mental-health-student-portal.html and the app runs in the browser at https://mihirp161.pages.dev/demos/mental-health-portal/, where Benchmarks is in the top bar.
 
-1. Student Side:
-    - **Search** - Students will be able to view their information (including name, email, phone number, address, school name, school year, date of birth) using their name, dob, address, phone, email, or a uniquely assigned ID.
-  
-   - **Insert** - When a new student accesses the website, they can create a record inside the portal if they have never provided information in the system.
+Everything in the database is made up. Names come from two short lists and the check-ins come from a simple random model. The portal is a course project and it is not medical advice. The screens use the University of Florida colors (https://brandcenter.ufl.edu/colors), with orange kept off text because it is too light for it on white, and the portal is not affiliated with or endorsed by the university.
 
-   - **Delete** - A student can delete their information when they log into the portal. This is done so that all the records attached to that student are removed.
+## Run it on your machine
 
-   - **Modify** - If a student wants to update their records in a while, they can do so by logging into the portal. They may also submit surveys on their current mental state that will update the student records on the urgency they need assistance.
+```
+pip install -r requirements.txt
+python -m portal.seed portal.sqlite3
+flask --app portal run
+```
 
-2. Staff/Volunteer Side:
-  
-   - **Search** - Employees will be able to view information using their unique staff ID. They can also fetch a particular student record by using the student UD.
+The seed script builds 5,000 fictional students, six counselors and about 2,400 check-ins. Every demo account has the password `demo`. Sign in as the students `DD4201` (new), `DD4202` (getting better), `DD4203` (getting worse) or `DD4204` (AI, gaming and vaping, with follow-up questions waiting), or as the counselor `E1`.
 
-   - **Insert** - When a new student comes in, an employee can manually enter information and register on behalf of the student.
+For anything that is not a demo, set `PORTAL_SECRET` to a long random value and leave `PORTAL_PBKDF2_ITERATIONS` at its default of 600,000. The seed script hashes the demo passwords with only 1,000 rounds, so that the browser demo stays fast, and it should not be used for real accounts.
 
-   - **Delete** - An Employee can delete a student’s information when they provide a student's ID. An employee won’t be able to delete their records (by design and to reduce complexity).
+## What is in the repository
 
-   - **Modify** - An Employee may also update students’ records by providing their uniquely assigned student ID.
- 
-## 4. Data
-We are using randomly generated data based on real dataset examples to make up for the 100,000+ unique tuples. The fields in our data set will include: {Student ID: String, Email: String, Name: String, Phone Number: Integer, Age Group: String, Race Ethnicity: String, Sex: String, DOB: Date, Address: String, Survey Submitted: Date-Time (automatic on insertion), Area of Interest: String, Institution Name: String, Academic Level: String, GPA: String, Marital Status: String, Housing Condition: String, Family Size: String, Mother’s Education: String, Quantity of Visits: Integer, Employee ID: String (won’t be viewable on student’s side), Employee Name: String, Happiness Score: Float, Are you feeling depressed? - Have you ever been diagnosed with depression or anxiety before?: Boolean 
+```
+portal/              the Flask app (routes, templates, scoring, database)
+portal/scoring.py    PHQ-9, GAD-7, TAPS-1 and TAPS-2, the C-SSRS screener, the four question tests,
+                     and the urgency, priority and resource need of a check-in
+portal/codebook.py   the codes for free text: risk tier, resource need and CLICC concerns per topic
+portal/community.py  the topics with their keywords, the groups and lines, and the notes on what to do now
+portal/matcher.py    the typo tolerant keyword search, built on the word similarity of dotMate
+portal/campus.py     what changes from one campus to the next: the counseling center's contacts, the
+                     reach-out promise for each urgency, the reminder after 14 days, counselor preferences
+portal/trends.py     the counts of the staff trends page, with small counts hidden
+portal/benchmarks.py the Benchmarks page: the saved results in portal/benchmarks.json and their figures in
+                     portal/static/bench
+eval/                hand labeled sentences and the script that checks the keyword matcher against them
+tests/               tests for the scoring, the codes, the matcher, the passwords and every route
+bench/               the course data structures, the benchmarks, the raw results as JSON, the script that
+                     draws the figures and the one that writes the results for the Benchmarks page
+emulator/            what it takes to run the app in a browser, with no server (see below)
+```
 
-## 5. Tools/Languages/APIs/Libraries used
-We used the Python programming language and the Flask web framework to develop the system. We implemented Hash Tables and B-trees to efficiently store and manage a fictional dataset.In addition to these, we used utility python packages such as pandas, time, datetime, csv, random, and data table and standard data containers such as data frames, dictionaries, lists and tuples. We are also using GitHub and Trello for checkpoints and project tracking. We also used R to create the fake data set. In R, we used the following libraries to assist generating the data: randomNames, openxlsx, data.table, tidyverse, generator, and leaflet. Lastly, we used a site called FakeNameGenerator to generate fake, yet believable, house addresses in the FL, USA.
+## Tests
 
-## 6. Algorithms implemented
-Hash tables and B-trees are both data structures that can be used to store information about students and their records. In a hash table, a built-in list data structure is used to implement separate chaining. This prevents collisions, which occur when two different keys are hashed to the same slot in the hash table. The slots of the hash table contain lists of key-value pairs, while B-trees contain dictionaries of key-value pairs. When a collision occurs, a new key-value pair is simply added to the list or node at the corresponding slot. Each slot in a hash table can contain multiple key-value pairs, and so collisions can be resolved by using a list data structure for separate chaining. For a B-tree, information is simply added in the correct position.
-The advantage of using a list data structure for separate chaining is that it is simple to implement and can be used with any hashing function. Additionally, it allows for a high degree of flexibility, as the size of the lists can be adjusted based on the number of collisions that occur. On the other hand, using a dictionary to store node information inside the B-tree allows B-trees to be scaled to very large sizes. For example, if the student uses the mental health services again in the future, their information gets added to their respective node's dictionary. 
+```
+python -m unittest discover -s tests -t .
+```
 
-## 7. Additional Data Structures/Algorithms used:
-None. 
+The tests walk through the student and staff pages with Flask's test client, including the permission checks and the form tokens, and check the scoring bands and the rule for the ninth PHQ-9 question. The newer ones check the C-SSRS triage, the TAPS-2 scores and the vaping gap, the four question tests, that answered follow-up questions replace the counting of ticks and skipped ones do not, that text about pressure to hurt someone is Immediate until the student says it is not what they meant and is shared only when the student asks, that typos are found and everyday sentences find nothing, that every topic has a group, a note and a code, that the topics about periods are gone, that the lab pages are gone and the Benchmarks page shows every saved result with its figure, that small counts are hidden on the trends page, that a counselor preference reaches the case page, and that a database from the first version gets the new columns and tables when it is opened. The tests of the course data structures compare them with a Python dict after random operations, and two of them document what the original B-tree does, so they pass while the old bugs exist.
 
-## 8. Distribution of Responsibility and Roles:
-   * Carvalheira, Ricardo: Responsible for Front-end Development and Design
+## Checking the keyword matcher
 
-   * Min, James: Responsible for Data Structure, and Research
+```
+python eval/matcher_eval.py
+```
 
-   * Patel, Mihir: Responsible for Data Structure, Design, and Data Transformation and Visualization (note, visualization is a "stretch goal.") 
+`eval/sentences.tsv` holds 164 sentences labeled by hand. On them the matcher reaches a precision of 0.85 and a recall of 0.72 over all topics, and a recall of 0.63 for the topics about risk to the student or to others, so text only adds to the ninth PHQ-9 question and the C-SSRS and never replaces them. The script lists every mistake and writes `eval/matcher_eval.json`, and a test fails when the numbers change, so the numbers quoted here and in the post stay true. The same person wrote the keywords and the sentences, so real text will do worse. Before real use: have two trained people code a sample of real notes (with consent and without names) on their own, measure their agreement with Cohen's kappa, settle the disagreements, and compare the matcher with the agreed codes per topic. The share of codes that students mark as "not what I meant" on the trends page is a running check after that.
 
-## 9. Any changes the group made after the proposal?
-We chose not to let the students view their past visits and assigned volunteer/staff using name, dob, address, phone, email, and ID to deliver a Minimum Viable Product. For simplicity’s sake, we search using their student ID only and retrieve the student's information only without past visits and volunteer/staff. Also, employees will only search using the student ID as these are unique to one student, and no bulk search will be allowed in this MVP. For deleting and modifying, we will no longer search using name, dob, address, phone, or email because when the student logs in, they already provided their ID. So, for a better user experience, we are not asking again for their personal information to perform any operations.
+## Before real use
 
-## 10. Big O worst case time complexity analysis of the major functions/features you implemented:” 
-In **Hash Map**, There are five major functions: `_hash`, `get`, `exist`, `put`, and `remove`:
+- The text about what stays confidential on the result and community pages is a placeholder. The exact limits depend on the state and the campus, and the counseling center's legal and clinical advisors write the real version (`confidentiality` in `portal/templates/_macros.html`).
+- The tiers, resource needs and CLICC crosswalk in `portal/codebook.py`, and the notes in `portal/community.py`, are a first proposal and need review by clinicians. `VERSION` in the codebook is stored with every code, so change it when the book changes.
+- The adapted four question tests (AI chatbots, dating apps, trading, loot boxes, shopping) are not validated, and the C-SSRS screener and its triage should be reviewed for self-report use.
 
-| Hash Map operations 	| Big-O 	| Other Comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               	|
-|--------------------	|-------	|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| _hash()            	| O(1)  	| This function computes the hash of the key using the selected hashing function, which is a constant time operation.                                                                                                                                                                                                                                                                                                                                                                                                                                                          	|
-| get()              	| O(k)  	| This function needs to traverse the built-in list in the slot corresponding to the hash of the key, where k is the length of this list. In the worst-case scenario, when all the keys in the table collide and end up in the same slot, the time complexity becomes O(n), where n is the total number of entries in the table.                                                                                                                                                                                                                                               	|
-| exist()            	| O(k)  	| This function is similar to get, but it returns a boolean value indicating the key's existstance in the table. Therefore, the time complexity is the same as get.                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| put()              	| O(k)  	| This function needs to check if the key already exists in the table before inserting a new (key, value) pair. It requires traversing the built-in list in the corresponding slot, which has a time complexity of O(k), where k is the length of the list. In the worst-case scenario, when all the keys in the table collide and end up in the same slot, the time complexity becomes O(n), where n is the total number of entries in the table. When the table needs to be expanded, the time complexity becomes O(n), where n is the total number of entries in the table. 	|
-| remove()           	| O(k)  	| This function needs to search for the (key, value) pair corresponding to the key in the linked list in the corresponding slot, which has a time complexity of O(k), where k is the length of the list. In the worst-case scenario, when all the keys in the table collide and end up in the same slot, the time complexity becomes O(n), where n is the total number of entries in the table. When the table needs to be shrunk, the time complexity becomes O(n), where n is the total number of entries in the table.                                                      	|
+## Keeping the groups and notes current
 
-Overall, the worst-case time complexity of the HashTable class is `O(n)`, where n is the total number of entries in the table, in case all the keys collide and end up in the same slot. However, in practice, this is unlikely to happen, and the time complexity of the major functions is expected to be `O(1)` or `O(k)`, where k is the number of entries in the slot corresponding to the hash of the key.
+The national groups, help lines and notes in `portal/community.py` were checked in December 2026. While checking them, the national problem gambling helpline had moved to 1-800-MY-RESET (January 2026) and one well known grief network had closed (May 2026), so check every link, number and note again at least once a year. A new kind of habit usually needs a topic with a few keywords, an area, a note and a codebook entry, a line in `ADDICTION_GROUPS` in `portal/scoring.py`, its groups, and a four question test or TAPS-2 part in `scoring.py`. Keys that are already stored with check-ins are never renamed. The campus groups, the counseling center's numbers and its email are invented for the demo campus, and a real campus replaces them in `portal/campus.py` and `portal/community.py`.
 
-In **B-Tree**, There are five major functions: `get_keys_value`, `update_keys`, `pull_node_info`, `search`, `insert_nonfull`, `split_child`, `insert`, `delete_internal_node`, `delete_predecessor_node`, `delete_successor_node`, `delete_merge`, `delete_sibling` and `delete`:
+## Benchmarks
 
-| B-tree operations         	| Big-O    	    | Other Comments                                                                                                                                                                                                                                                                                                                                                                                                                                             	|
-|---------------------------	|-------------- |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| get_keys_value()          	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| update_keys()             	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| pull_node_info()          	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| search()                  	| O(log<sub>2</sub>n) 	    | The `search` method is used to search for a key in the B-tree. The method also starts from the root node and recursively descends through the tree until it finds the appropriate node that contains the key. The time complexity of this operation is also O(log n) where n is the number of keys in the tree.                                                                                                                                            	|
-| insert_nonfull()          	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| split_child()             	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| insert()                  	| O(log<sub>2</sub>n) 	    | The `insert` method is used to insert a new key into the B-tree. The method starts from the root node and recursively descends through the tree until it finds an appropriate leaf node for insertion. The time complexity of this operation is O(log n) where n is the number of keys in the tree. This is because the B-tree maintains a balanced tree structure, where each level of the tree has a fixed number of keys.                               	|
-| delete_internal_node()    	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| delete_predecessor_node() 	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| delete_successor_node()   	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| delete_merge()            	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| delete_sibling()          	| O(log<sub>2</sub>n) 	    |                                                                                                                                                                                                                                                                                                                                                                                                                                                            	|
-| delete()                  	| O(log<sub>2</sub>n) 	    | The `delete` method is used to delete a key from the B-tree. The method starts from the root node and recursively descends through the tree until it finds the appropriate node that contains the key. Once the node is found, the method uses different techniques such as merging or borrowing keys from siblings to maintain the balance of the tree. The time complexity of this operation is also O(log n) where n is the number of keys in the tree. 	|
+```
+python bench/run_native.py hash          # also: structures, orders, failures, deletes
+node bench/run_pyodide.mjs <folder with pyodide.mjs> . bench/results/pyodide.json
+python bench/plot.py portal/static/bench          # the figures of the post; the Benchmarks page shows fig2 to fig7
+python bench/summary.py                           # writes portal/benchmarks.json for the Benchmarks page
+```
 
+The course project's structures are in `bench/structs` (clean versions, and the original classes with only unused imports removed). All experiments use the IDs `DD1` to `DDn`, like the course dataset, and every lookup number is the median of seven passes of 5,000 random lookups. The files in `bench/results` are the numbers that the post uses. They were measured on one core of a cloud virtual machine, so expect them to move by 10 to 20 percent between runs.
 
-The time complexity of each function is determined by the number of nodes that need to be traversed in order to find the desired node or key. For example, the `__init__()` function only needs to traverse one node, so its time complexity is `O(1)`. The `get_keys_value()` function needs to traverse the root node and all of its children in order to find the desired key, so its time complexity is `O(log n)`. The `update_keys()` function needs to traverse the root node and all of its children in order to find the desired key, and then it needs to update the value of the key, so its time complexity is also `O(log n)`.
-The other functions all have similar time complexities, as they all need to traverse the root node and all of its children in order to find the desired node or key. The only exception is the `delete()` function, which can have a time complexity of `O(n)` if the key to be deleted is not found in the root node. In this case, the function will need to traverse all of the nodes in the tree in order to find the key.
+## Running in the browser
 
+`emulator/boot.py` is the bridge that runs inside Pyodide and answers the requests of the host page with Flask's test client. `emulator/build_demo.py` packs the app, the pure Python libraries that Flask needs and a seeded database into one zip. The host page files are in `emulator/host`, and they are the same ones that the Swamp Services demo uses, with a different tour and persona list, `figuresUrl` in `assets/config.js`, which tells the app where the post's figures are so that its Benchmarks page does not need its own copies, and a link at the top right that goes back to the page of the site the visitor saw last.
 
-## 11. Some examples shown with **B-Tree**
+```
+python emulator/build_demo.py dist
+node emulator/test_bundle.mjs <folder with pyodide.mjs> dist/portal-bundle.zip
+node emulator/test_host.mjs emulator/host <folder with pyodide.mjs> dist/portal-bundle.zip <path to jsdom>
+```
 
-    > ALL OPERATIONS USING B-TREE WERE O(LOG N) 
+The two tests run the bundle inside the real Pyodide runtime in Node.js, and the second one loads the host page in jsdom with a stand-in worker. Neither of them replaces a look in a real browser. `emulator/make_preview.py` and `emulator/make_figure_callback.py` draw the two portal screenshots of the post inside the same browser frame (`emulator/frame.py`).
 
-1. *Student Registration*
-    ![image](https://user-images.githubusercontent.com/47681434/235155679-d2ce08d0-448d-48fb-a0d6-76d5f4311fa5.png)
+## License
 
-
-2. *Student Profile*
-    ![image](https://user-images.githubusercontent.com/47681434/235157586-33fd1374-163b-4092-8520-01a52740a16c.png)
-
-
-3. *Student Profile > Complete Survey*
-    ![image](https://user-images.githubusercontent.com/47681434/235160823-c4d51c62-80c3-4780-95ac-b8e3bc4ac449.png)
-
-
-4. *Student Profile > Update Profile Info*
-    ![image](https://user-images.githubusercontent.com/47681434/235164353-29e7af6c-2db0-474c-9fa6-ac449e6a24fb.png)
-
-
-5. *Student Profile > Delete Profile*
-    ![image](https://user-images.githubusercontent.com/47681434/235163599-b11bc1af-4115-4b7e-a14e-8c51124447cb.png)
-
-
-6. *Employee Login*
-    ![image](https://user-images.githubusercontent.com/47681434/235166098-7505f12a-110d-4d20-88fe-0c18d60e5369.png)
-
-
-7. *Employee > Register OBO Student*    
-    ![image](https://user-images.githubusercontent.com/47681434/235167521-40e2c863-8444-48c1-bea2-2f69a70787cc.png)
-
-
-8.  *Employee > Search Student Profile*    
-![image](https://user-images.githubusercontent.com/47681434/235185561-06964285-adc7-4aa4-a71f-fc7523de3d40.png)
-
-
-//END :)
-
-
-### Accolades
-*Our project was nominated to the Top Projects list out of 450+ online student classes.*
-
-![image](https://user-images.githubusercontent.com/47681434/236592750-0483cd12-b6a3-488f-8af2-a346eedbf1e1.png)
-
-
-*Our project was citated in [A Data-Oriented Academic Burnout Monitoring and Assessment System Based on Student Academic Behavior](https://www.researchgate.net/publication/403691127_A_Data-Oriented_Academic_Burnout_Monitoring_and_Assessment_System_Based_on_Student_Academic_Behavior) ([pdf in the repo](https://github.com/mihirp161/MentalHealthStudentPortal/blob/main/accolades/IJIRT194282_PAPER.pdf)).*
-<img width="1235" height="672" alt="ResearchGate" src="https://github.com/user-attachments/assets/145e2a8a-03b6-43fd-bfdb-daba4ea1a20f" />
-
+Unlicense, which puts the code in the public domain. The full text is in the LICENSE file.

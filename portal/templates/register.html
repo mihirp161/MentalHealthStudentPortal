@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import profile_fields %}
+{% block title %}{{ 'Register a student' if on_behalf else 'Create an account' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Register a student' if on_behalf else 'Create your account' }}</h1>
+{% if on_behalf %}<p class="muted">The student gets an ID and a temporary password that is shown once, after you save.</p>
+{% else %}<p class="muted">You get a student ID back. You sign in with the ID, so keep it somewhere safe.</p>{% endif %}
+<form class="panel" method="post" action="{{ '/staff/students/new/' if on_behalf else '/register/' }}">
+  {{ csrf_field() }}
+  {{ profile_fields(form, with_email=True) }}
+  {% if not on_behalf %}<div class="field"><label for="password">Password</label><input type="password" id="password" name="password" required minlength="8" autocomplete="new-password"><p class="muted small">At least 8 characters.</p></div>{% endif %}
+  <button class="btn" type="submit">{{ 'Save the student' if on_behalf else 'Create the account' }}</button>
+</form>
+{% endblock %}

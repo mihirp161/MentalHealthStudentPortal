@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}
+{% block content %}
+<h1>About this project</h1>
+<p>This portal started as a data structures course project at the University of Florida by Ricardo Carvalheira, James Min and Mihir Patel. It was a Flask app with a hash table and a B-tree that we wrote by hand, and with a survey of yes and no questions. This version keeps the idea and the Flask code, the records live in SQLite now, and the hash table and the B-tree are measured on the <a href="/benchmarks/">Benchmarks</a> page.</p>
+<h2>What it does</h2>
+<ul>
+<li>A student answers two standard questionnaires and a few questions about AI and other habits, and sees the result first. Some answers lead to short follow-up questions from tools that researchers have tested.</li>
+<li>Any answer other than "not at all" to the last PHQ-9 question shows the crisis contacts right away, whatever the total is.</li>
+<li>The keyword search finds topics in what the student writes, and nothing counts until the student agrees. Text about hurting someone or about being pushed into crime is the most urgent kind, but the portal still never sends anything anywhere by itself.</li>
+<li>Only the check-ins that students share go to the staff queue, and the most urgent come first. The student sees when to expect contact and how to tell a real call from a scam, and the counselor who takes the case gets a call-back code to say at the start of the call.</li>
+<li>Students can ask for a counselor of a certain gender or one who speaks their language. The staff work from the queue, and they can see trends without names where a count under 10 is hidden.</li>
+</ul>
+<h2>How answers are counted</h2>
+<p>The questionnaires use their published scoring. What students write is coded into topics, and every topic has a risk tier and a resource need from 1 (information) to 4 (the same day). Every topic is also matched to the CLICC concerns that counseling centers already report.</p>
+<h2>The data</h2>
+<p>All the people and check-ins in the demo are made up, and so are the campus groups and the numbers of the counseling center. The national groups and help lines on the community page are real, and so are the notes.</p>
+<h2>Sources and credits</h2>
+<p>The PHQ-9 and the GAD-7 are by Spitzer, Williams, Kroenke and colleagues, and they can be used without permission. The TAPS Tool comes from the NIDA Clinical Trials Network and it is in the public domain, and here its two questions about heavy drinking days are merged into one. The C-SSRS screener is from the Columbia Lighthouse Project and it is free to use in your own setting.</p>
+<p>The four question tests are the Gaming Disorder Test (Pontes and colleagues, 2021), the Gambling Disorder Test (Pontes and colleagues, 2025) and the Social Media Disorder Test (Wartberg and colleagues, 2023, CC BY 4.0). The versions that I adapted for other habits are not validated, and neither are the statements about AI and habits. The CLICC is part of the Standardized Data Set of the Center for Collegiate Mental Health.</p>
+<p>The colors are from the University of Florida, but the university is not part of this portal and does not endorse it. The code is in the public domain under the Unlicense.</p>
+{% endblock %}

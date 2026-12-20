@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Benchmarks{% endblock %}
+{% block content %}
+<h1>Saved benchmarks of the course data structures</h1>
+<p>These are the hash table and the B-tree from the course project, measured next to improved versions of them.</p>
+<form class="bench-pick" method="get" action="/benchmarks/">
+  <label for="r">Result</label>
+  <select id="r" name="r" onchange="this.form.requestSubmit()">{% for e in entries %}<option value="{{ e.id }}"{% if e.id == entry.id %} selected{% endif %}>{{ e.title }}</option>{% endfor %}</select>
+  <noscript><button class="btn ghost" type="submit">Show</button></noscript>
+</form>
+<section class="bench">
+<h2>{{ entry.title }}</h2>
+{% if entry.figure %}<figure><img src="{{ figure_url(entry.figure) }}" alt="{{ entry.title }}"></figure>{% endif %}
+<p>{{ entry.caption }}</p>
+<div class="tablewrap"><table><thead><tr>{% for c, num in table.columns %}<th{% if num %} class="num"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in table.rows %}<tr>{% for v, num in row %}<td{% if num %} class="num"{% endif %}>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="meta">{% if entry.unit %}Numbers in {{ entry.unit }}. {% endif %}Measured with {{ entry.machine }}. Raw data: {{ entry.source }}</p>
+</section>
+<p class="muted small">The numbers can change by 10 to 20 percent from one run to the next.</p>
+{% endblock %}

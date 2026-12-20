@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Students do a short check-in here, and the counseling staff follow up with the ones who ask for it.</h1>
+<p class="muted">Every student sees the results first and then decides if the counseling staff can see them.</p>
+<div class="panel">
+  <form method="post" action="/login/">
+    {{ csrf_field() }}
+    <div class="field"><div class="pills">
+      <label class="pill"><input type="radio" name="role" value="student" checked><span>I am a student</span></label>
+      <label class="pill"><input type="radio" name="role" value="staff"><span>I am counseling staff</span></label>
+    </div></div>
+    <div class="grid2">
+      <div class="field"><label for="id">ID</label><input type="text" id="id" name="id" required autocomplete="username" placeholder="DD4202 or E1"></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" required autocomplete="current-password"></div>
+    </div>
+    <button class="btn" type="submit">Sign in</button>
+    <span class="muted small">New student? <a href="/register/">Create an account</a>.</span>
+  </form>
+  {% if demo() %}<p class="muted small" style="margin-top:1rem">All the demo accounts use the password <code>demo</code>, so you can try <code>DD4202</code> as a student or <code>E1</code> as staff.</p>{% endif %}
+</div>
+<div class="panel"><h3>Support groups</h3><p class="small">Type a few words about what is going on and the page finds groups and help lines on campus and in the whole country.</p><a href="/community/">Find a group</a></div>
+<div class="grid2">
+  <div class="panel"><h3>Why a flag is not a diagnosis</h3><p class="small">Even a good questionnaire like the PHQ-9 can be wrong about almost half of the students it flags.</p><a href="/math/">Open the screening math</a></div>
+  <div class="panel"><h3>What the portal does with your words</h3><p class="small">The portal shows you the topics it found in your words and asks you before anything counts. It never sends anything to the police or to any list.</p><a href="/about/">Read how it works</a></div>
+</div>
+{% endblock %}

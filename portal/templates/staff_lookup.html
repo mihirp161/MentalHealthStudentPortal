@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Find a student{% endblock %}
+{% block content %}
+<h1>Find a student</h1>
+<p class="muted">You can search by student ID, and the record only shows the check-ins that the student shared.</p>
+<form class="panel" method="get" action="/staff/lookup/"><div class="row"><input type="text" name="id" value="{{ sid }}" placeholder="DD4203" style="max-width:14rem" required><button class="btn" type="submit">Find</button></div></form>
+{% endblock %}

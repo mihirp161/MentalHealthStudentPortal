@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% block title %}Trends{% endblock %}{% block width %}wide{% endblock %}
+{% macro n(v) %}{% if v is none %}<span class="muted">fewer than {{ t.min }}</span>{% elif v == '' %}{% else %}{{ '{:,}'.format(v) }}{% endif %}{% endmacro %}
+{% macro table(rows, head) %}
+<table><thead><tr><th>{{ head }}</th><th class="num">Check-ins</th></tr></thead><tbody>
+{% for label, v in rows %}<tr><td>{{ label }}</td><td class="num">{{ n(v) }}</td></tr>{% endfor %}
+</tbody></table>
+{% endmacro %}
+{% block content %}
+<h1>Trends</h1>
+<p class="muted">These are counts of the check-ins that students shared in the last {{ t.days }} days, and there are no names in them. A count from 1 to 9 is shown as "fewer than {{ t.min }}", and private check-ins are not counted at all.</p>
+{% if not t.enough %}
+<p class="panel">Fewer than {{ t.min }} check-ins were shared in this period, so nothing is shown.</p>
+{% else %}
+<p class="stat">{{ '{:,}'.format(t.n) }} <span class="small muted">shared check-ins</span></p>
+<div class="grid2">
+  <div class="panel"><h2>Urgency</h2>{{ table(t.urgency, "Tier") }}</div>
+  <div class="panel"><h2>Resource need</h2>{{ table(t.need, "Least intensive help that fits") }}
+    <p class="small muted">This rule was written for this portal and nobody has validated it.</p></div>
+  <div class="panel"><h2>PHQ-9</h2>{{ table(t.phq9, "Severity") }}</div>
+  <div class="panel"><h2>GAD-7</h2>{{ table(t.gad7, "Severity") }}</div>
+</div>
+
+<div class="panel"><h2>Follow-up questions</h2>
+  <h3>C-SSRS screener, asked in {{ n(t.cssrs_asked) }} check-ins</h3>
+  {{ table(t.cssrs, "Triage level") }}
+  <h3 style="margin-top:1.2rem">TAPS-2, past 3 months</h3>
+  <table><thead><tr><th>Substance</th><th class="num">Answered</th><th class="num">Used</th><th class="num">Problem use</th><th class="num">Higher risk</th></tr></thead><tbody>
+  {% for label, answered, used, problem, higher in t.taps2 %}<tr><td>{{ label }}</td><td class="num">{{ n(answered) }}</td><td class="num">{{ n(used) }}</td><td class="num">{{ n(problem) }}</td><td class="num">{{ n(higher) }}</td></tr>{% endfor %}
+  </tbody></table>
+  <h3 style="margin-top:1.2rem">Four question tests, past 12 months</h3>
+  <table><thead><tr><th>Habit</th><th>Test</th><th class="num">Answered</th><th class="num">All four criteria</th><th class="num">Mean total (4 to 20)</th></tr></thead><tbody>
+  {% for label, validated, taken, positive, mean in t.tests %}<tr><td>{{ label }}</td><td class="small">{{ 'validated' if validated else 'adapted, not validated' }}</td><td class="num">{{ n(taken) }}</td><td class="num">{{ n(positive) }}</td><td class="num">{{ '%.1f'|format(mean) if mean is not none else '' }}</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+
+<div class="grid2">
+<div class="panel"><h2>Concerns in CLICC terms</h2>
+  <table><thead><tr><th>CLICC concern</th><th class="num">Check-ins</th></tr></thead><tbody>
+  {% for label, v in t.clicc %}{% if v != 0 %}<tr><td>{{ label }}</td><td class="num">{{ n(v) }}</td></tr>{% endif %}{% endfor %}
+  </tbody></table>
+  <p class="small muted">These are mapped to the CLICC concerns that counseling centers already report, and one check-in can count under several of them.</p></div>
+<div class="panel"><h2>Topics read in what students wrote</h2>
+  <p class="small">{{ n(t.with_text) }} check-ins had coded text. Of {{ n(t.written_total) }} codes, students confirmed {{ n(t.written_confirmed) }} and marked {{ n(t.written_refuted) }} as not what they meant.</p>
+  <table><thead><tr><th>Topic</th><th class="num">Found</th><th class="num">Confirmed</th><th class="num">Not meant</th></tr></thead><tbody>
+  {% for label, found, confirmed, refuted in t.written %}<tr><td>{{ label }}</td><td class="num">{{ n(found) }}</td><td class="num">{{ n(confirmed) }}</td><td class="num">{{ n(refuted) }}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="small muted">The share that students marked as not meant shows roughly how often the keyword search is wrong.</p></div>
+</div>
+
+<div class="panel"><h2>Counselor preferences</h2>
+  <div class="grid2"><div>{{ table(t.prefs, "Students who") }}</div><div>{{ table(t.languages, "Language asked for") }}</div></div>
+</div>
+{% endif %}
+{% endblock %}

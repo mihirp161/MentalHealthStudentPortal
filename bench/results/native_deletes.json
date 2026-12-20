@@ -1,0 +1,23 @@
+{
+ "experiment": "deletes",
+ "machine": {
+  "python": "3.12.3",
+  "implementation": "CPython",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "machine": "x86_64"
+ },
+ "seconds": 13.453174352645874,
+ "data": {
+  "n": 5000,
+  "order": 500,
+  "runs": 100,
+  "outcomes": {
+   "raised": 100
+  },
+  "errors": {
+   "AttributeError": 82,
+   "IndexError": 18
+  }
+ }
+}

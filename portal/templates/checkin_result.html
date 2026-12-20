@@ -1,0 +1,127 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, crisis_panel, scam_notice, suggestion_list, note_list, confidentiality, risk_heading %}
+{% block title %}Your results{% endblock %}
+{% block content %}
+{% if crisis %}{{ crisis_panel(crisis) }}{% endif %}
+
+{% for topic, confirmed in risk %}
+<div class="risk">
+  <h2>{{ risk_heading(topic) }}</h2>
+  {% if confirmed is none %}
+    <p>Is this about you right now? Nothing has been sent to anyone.</p>
+    <form method="post" action="/me/checkin/{{ c['id'] }}/codes/" class="row">{{ csrf_field() }}<input type="hidden" name="topic" value="{{ topic }}">
+      <button class="btn" type="submit" name="answer" value="today">Yes, and I want a counselor to contact me today</button>
+      <button class="btn ghost" type="submit" name="answer" value="yes">Yes, but not now</button>
+      <button class="btn ghost" type="submit" name="answer" value="no">No, that is not what I meant</button>
+    </form>
+  {% elif c['shared'] and c['status'] != 'resolved' %}
+    <p>You told us this is about you{% if c['contact_today'] %} and asked to be contacted today{% endif %}. A counselor will reach out <strong>{{ promise.text if promise else reach_text }}</strong>, from {{ phone() }} or {{ COUNSELING.email }}. If anyone is in danger before then, call 911.</p>
+  {% else %}
+    <p>Nothing has been sent to anyone, and whenever you are ready a counselor can contact you today.</p>
+    <form method="post" action="/me/checkin/{{ c['id'] }}/codes/" class="row">{{ csrf_field() }}<input type="hidden" name="topic" value="{{ topic }}">
+      <button class="btn" type="submit" name="answer" value="today">Contact me today</button>
+      <button class="btn ghost" type="submit" name="answer" value="undo">Undo my answer</button>
+    </form>
+  {% endif %}
+  {{ confidentiality() }}
+</div>
+{% endfor %}
+
+<h1>Your results from {{ c['created_at']|nice_date }}</h1>
+<div class="scores">
+  <div class="score"><div class="muted small">PHQ-9, depression questions</div><div class="big">{{ c['phq9_total'] }}<span class="of"> of 27</span></div><span class="badge">{{ c['phq9_severity']|capitalize }}</span></div>
+  <div class="score"><div class="muted small">GAD-7, anxiety questions</div><div class="big">{{ c['gad7_total'] }}<span class="of"> of 21</span></div><span class="badge">{{ c['gad7_severity']|capitalize }}</span></div>
+</div>
+<p>A total of 10 or more on either questionnaire usually means that it is good to talk with a counselor or a doctor. The score is not a diagnosis, whether it is high or low.</p>
+{% if ctx %}<p class="small muted">You also said: {{ ctx|join(', ') }}.</p>{% endif %}
+
+{% if f.pending %}
+<div class="notice"><strong>A few more questions are waiting for you.</strong> They take about two minutes. <a href="/me/checkin/{{ c['id'] }}/more/">Answer them</a></div>
+{% endif %}
+
+{% if habits.asked or f.cssrs or f.taps2 or f.tests %}
+<div class="panel">
+  <h2>AI, habits and substances</h2>
+  {% if habits.ai %}<p><strong>AI tools and chatbots.</strong> You answered <em>{{ habits.ai|lower }}</em> when we asked if you feel addicted to them.</p>{% endif %}
+  {% if habits.addictions %}<p><strong>You feel addicted to</strong> {{ habits.addictions|join(', ') }}.</p>{% endif %}
+  {% if habits.taps %}
+  <table style="max-width:34rem"><thead><tr><th>In the past 12 months</th><th>How often</th><th></th></tr></thead><tbody>
+  {% for label, value, positive in habits.taps %}<tr><td>{{ label }}</td><td>{{ value }}</td><td>{% if positive %}<span class="badge badge-elevated">Screen positive</span>{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="small muted">On this short screen any use counts as positive.</p>
+  {% endif %}
+  {% if f.taps2 %}
+  <h3>Substances in the past 3 months (TAPS-2)</h3>
+  <table style="max-width:34rem"><tbody>
+  {% for p in f.taps2 %}<tr><td>{{ p.label }}{% if p.what %}: {{ p.what }}{% endif %}</td><td>{% if p.level == 'higher risk' %}<span class="badge badge-elevated">Higher risk</span>{% elif p.level == 'problem use' %}<span class="badge">Problem use</span>{% else %}{{ p.level|capitalize }}{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="small muted">One yes answer means problem use and two or more mean a higher risk. The tobacco part only asks about cigarettes.</p>
+  {% endif %}
+  {% for t in f.tests %}
+  <p><strong>{{ t.label }}.</strong> {{ t.met }} of the 4 signs happened often or very often in the past year.{% if t.positive %} <span class="badge badge-elevated">All four</span>{% endif %}
+  <span class="small muted">{{ t.name }}{% if not t.validated %}, not validated{% endif %}.</span></p>
+  {% endfor %}
+  {% if f.tests %}<p class="small muted">In research all four signs together count as a likely disorder, but there is no clinical cutoff.</p>{% endif %}
+  {% if f.cssrs %}
+  <h3>The questions about suicide</h3>
+  {% if f.cssrs.level in ('high', 'moderate') %}<p>Your answers mean that it is important to talk to someone today. Call or text 988 at any hour, or share this check-in and a counselor will reach out today.</p>
+  {% elif f.cssrs.level %}<p>Thank you for answering them. Talking to someone helps, and 988 is there at any hour.</p>
+  {% else %}<p>You skipped these questions. You can still <a href="/me/checkin/{{ c['id'] }}/more/">answer them</a>, and 988 is there at any hour.</p>{% endif %}
+  {% endif %}
+</div>
+{% endif %}
+
+{% if written %}
+<div class="panel">
+  <h2>What the portal read in what you wrote</h2>
+  <p class="small muted">Please mark anything that it got wrong.</p>
+  <ul class="written">
+  {% for topic, confirmed, field in written %}
+    <li><strong>{{ TOPIC_LABELS[topic] }}</strong> <span class="small muted">in "{{ FIELDS[field] }}"</span>
+      <form method="post" action="/me/checkin/{{ c['id'] }}/codes/" class="inline">{{ csrf_field() }}<input type="hidden" name="topic" value="{{ topic }}">
+      {% if confirmed is none %}<button class="btn ghost small" type="submit" name="answer" value="yes">That is right</button> <button class="btn ghost small" type="submit" name="answer" value="no">Not what I meant</button>
+      {% elif confirmed %}<span class="badge badge-shared">You confirmed it</span> <button class="linkbtn small" type="submit" name="answer" value="undo">Undo</button>
+      {% else %}<span class="badge">Not what you meant</span> <button class="linkbtn small" type="submit" name="answer" value="undo">Undo</button>{% endif %}
+      </form></li>
+  {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if s.notes %}
+<div class="panel">
+  <h2>What you can do now</h2>
+  {{ note_list(s.notes) }}
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Who can see this check-in</h2>
+  {% if c['shared'] %}
+    <p>The counseling staff can see it{% if c['status'] == 'assigned' %}, and {{ staff['name'] if staff else 'a counselor' }} has taken it on{% elif c['status'] == 'resolved' %}, and {{ staff['name'] if staff else 'a counselor' }} has closed it{% endif %}. A person decides what happens next and nothing is sent to anyone else.</p>
+    {% if c['status'] != 'resolved' and promise %}
+      <p class="promise">A counselor will reach out <strong>{{ promise.text }}</strong>{% if promise.text != 'today' %}, by {{ promise.due|day_name }}{% endif %}. {% if c['status'] == 'assigned' and c['callback_code'] %}Your call-back code is <strong class="code">{{ c['callback_code'] }}</strong>.{% else %}When a counselor takes it, you get a notification with their name and a call-back code.{% endif %}</p>
+      {% if promise.text == 'today' %}<p class="small">If you are in danger right now, do not wait for the call: call or text 988, or call 911.</p>{% endif %}
+    {% endif %}
+    {% if messages %}<div class="notes">{% for m in messages %}<div class="note"><div class="small muted">{{ m['staff_name'] or 'A counselor' }}, {{ m['created_at']|ago }}</div>{{ m['body'] }}</div>{% endfor %}</div>{% endif %}
+    {% if c['status'] != 'resolved' %}{{ scam_notice() }}
+    <form method="post" action="/me/checkin/{{ c['id'] }}/share/">{{ csrf_field() }}<input type="hidden" name="share" value="0"><button class="btn ghost" type="submit">Make it private again</button></form>{% endif %}
+  {% else %}
+    <p>Right now only you can see it. {% if c['self_harm_risk'] or c['urgency'] in ('immediate', 'urgent', 'elevated') %}You can share it if you would like a counselor to reach out to you.{% else %}You can share it with the counseling staff at any time, for example if the next weeks do not get better.{% endif %}</p>
+    <p class="small muted">If you share it, a counselor will reach out {{ reach_text }}, from {{ phone() }} or {{ COUNSELING.email }}.</p>
+    <form method="post" action="/me/checkin/{{ c['id'] }}/share/">{{ csrf_field() }}<input type="hidden" name="share" value="1"><button class="btn" type="submit">Share it with the counseling staff</button></form>
+  {% endif %}
+  <p class="small muted">{% if prefs %}You asked for {{ prefs }}. <a href="/me/profile/">Change it</a>{% else %}You can ask for a counselor of a certain gender or one who speaks your language in <a href="/me/profile/">your profile</a>.{% endif %}</p>
+</div>
+
+<div class="panel">
+  <h2>Support groups</h2>
+  {% if s.groups %}
+  <p class="small muted">You can join these on your own, whether or not you share this check-in.</p>
+  {{ suggestion_list(s) }}
+  {% if s.all_groups > s.groups|length %}<p><a href="/community/?t={{ s.topics|reject('equalto', 'crisis')|join(',') }}">See all {{ s.all_groups }} groups and notes for these topics</a></p>{% endif %}
+  {% else %}
+  <p class="small">Nothing in these answers points to a particular group. The <a href="/community/">community page</a> lists them all, and you can search it with your own words.</p>
+  {% endif %}
+</div>
+<p><a href="/me/">Back to your check-ins</a></p>
+{% endblock %}

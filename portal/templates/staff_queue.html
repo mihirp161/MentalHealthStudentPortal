@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}Queue{% endblock %}{% block width %}wide{% endblock %}
+{% block content %}
+<h1>Queue</h1>
+<p class="muted">These are the shared check-ins that nobody has closed yet, and the most urgent ones come first. The order is only a suggestion and the decision about each student is yours.</p>
+<div class="chips">
+  <a class="badge {{ 'badge-shared' if not level }}" href="/staff/">All ({{ total }})</a>
+  {% for u in ['immediate', 'urgent', 'elevated', 'routine'] %}<a class="badge badge-{{ u }}" href="/staff/?urgency={{ u }}">{{ URGENCY_LABEL[u] }} ({{ counts[u] }})</a>{% endfor %}
+</div>
+{% for item in cases %}{% set r = item.r %}
+<div class="case {{ r['urgency'] }}">
+  <div>
+    <div class="row"><a href="/staff/case/{{ r['id'] }}/"><strong>{{ r['student_name'] }}</strong></a> <span class="muted small mono">{{ r['student_id'] }}</span> {{ badge(r['urgency']) }}
+      {% if r['self_harm_risk'] %}<span class="badge badge-immediate">Answered the last PHQ-9 question</span>{% endif %}</div>
+    <div class="small mono muted">PHQ-9 {{ r['phq9_total'] }} ({{ r['phq9_severity'] }}) and GAD-7 {{ r['gad7_total'] }} ({{ r['gad7_severity'] }})</div>
+    <div>{% for t in item.ctx %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <div class="small muted">Shared {{ r['shared_at']|ago }}. {{ ('Taken by ' ~ r['staff_name'] ~ '.') if r['staff_name'] else 'Nobody has taken it yet.' }}
+      Promised {{ item.promise.text }}{% if item.promise.text != 'today' %}, by {{ item.promise.due|day_name }}{% endif %}.{% if item.late %} <span class="badge badge-urgent">Past the promised date</span>{% endif %}</div>
+  </div>
+  <div class="actions">
+    <a class="btn ghost small" href="/staff/case/{{ r['id'] }}/">Open</a>
+    {% if r['status'] == 'new' %}<form method="post" action="/staff/case/{{ r['id'] }}/">{{ csrf_field() }}<input type="hidden" name="action" value="claim"><input type="hidden" name="back" value="/staff/{{ ('?urgency=' ~ level) if level }}"><button class="btn ghost small" type="submit">Take it</button></form>{% endif %}
+    <form method="post" action="/staff/case/{{ r['id'] }}/">{{ csrf_field() }}<input type="hidden" name="action" value="resolve"><input type="hidden" name="back" value="/staff/{{ ('?urgency=' ~ level) if level }}"><button class="btn small" type="submit">Close it</button></form>
+  </div>
+</div>
+{% else %}<p class="empty muted">Nothing is waiting here.</p>{% endfor %}
+{% endblock %}

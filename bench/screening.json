@@ -1,0 +1,9 @@
+{
+  "note": "Published accuracy figures used for the screening math. All come from primary care or pooled clinical studies, not from student samples.",
+  "curves": [
+    {"label": "PHQ-9, cutoff 10 (Levis et al. 2019: 88% and 85%)", "sens": 0.88, "spec": 0.85, "source": "Levis, Benedetti, Thombs. BMJ 2019;365:l1476"},
+    {"label": "PHQ-9, cutoff 10 (Kroenke et al. 2001: 88% and 88%)", "sens": 0.88, "spec": 0.88, "source": "Kroenke, Spitzer, Williams. J Gen Intern Med 2001;16:606-613"},
+    {"label": "GAD-7, cutoff 10 (Spitzer et al. 2006: 89% and 82%)", "sens": 0.89, "spec": 0.82, "source": "Spitzer, Kroenke, Williams, Lowe. Arch Intern Med 2006;166:1092-1097"}
+  ],
+  "prevalence_reference": {"label": "12-month major depression, first-year students (WHO survey, 18.5%)", "value": 0.185, "source": "Auerbach et al. J Abnorm Psychol 2018;127:623-638"}
+}

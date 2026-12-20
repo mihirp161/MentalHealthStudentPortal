@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Portal demo</title>
+<meta name="description" content="The real Mental Health Student Portal Flask app running in your browser with no server behind it. Try a new student, a student who is getting better, one who is getting worse, one who uses AI and vapes a lot, and a counselor, and open the app's Benchmarks page for the saved results of the course project's data structures.">
+<meta name="theme-color" content="#E4E8DC">
+<link rel="stylesheet" href="assets/hostbar.css">
+<link rel="stylesheet" href="assets/emulator.css">
+<script src="assets/config.js"></script>
+<script>
+/* optional extras from the host site, such as its font stylesheet and icon */
+(function () {
+  var c = window.PORTAL_CONFIG || {};
+  function add(rel, href) { var l = document.createElement("link"); l.rel = rel; l.href = href; document.head.appendChild(l); }
+  if (c.fontsCss) add("stylesheet", c.fontsCss);
+  if (c.iconUrl) add("icon", c.iconUrl);
+})();
+</script>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+
+<header class="top" id="topbar" hidden>
+  <a class="site" id="site-link" href="#">Home</a>
+  <a class="back" id="back-link" href="#" hidden>Back</a>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Mental Health Student Portal</h1>
+    <p class="lede">This is the Flask app from the post, and it runs inside your browser without any server. You can sign in as a student or as a counselor, or you can follow the suggestions next to it.</p>
+    <p class="links"><a id="essay-link" href="../../posts/mental-health-student-portal.html">Read the post</a><a id="repo-link" href="https://github.com/mihirp161/MentalHealthStudentPortal">Source</a></p>
+  </div>
+
+  <div class="stage">
+    <section class="panel" aria-label="Suggested walkthrough">
+      <h2>Things to try</h2>
+      <ol class="steps tour" id="tour"></ol>
+      <div class="side">
+        <h3>Log in as</h3>
+        <div id="personas" class="chips" role="group" aria-label="Demo accounts"></div>
+      </div>
+      <div class="side last">
+        <button id="reset" class="btn" type="button">Reset demo data</button>
+      </div>
+    </section>
+
+    <section class="device" id="device" aria-label="Live demo">
+      <div class="frame">
+        <div class="chrome">
+          <button id="back" type="button" aria-label="Back" disabled>&lsaquo;</button>
+          <button id="fwd" type="button" aria-label="Forward" disabled>&rsaquo;</button>
+          <button id="reload" type="button" aria-label="Reload">&#8635;</button>
+          <div class="url"><span class="host">studentportal.demo</span><span id="path">/</span></div>
+          <span class="whoami" id="whoami">visitor</span>
+        </div>
+        <div class="screen">
+          <iframe id="view" title="Student Portal demo" sandbox="allow-scripts allow-modals allow-popups allow-forms"></iframe>
+          <div class="boot" id="boot">
+            <div class="term">
+              <p class="bt">Starting the app</p>
+              <p class="bn">The first visit downloads about 15 MB.</p>
+              <pre id="log"></pre>
+              <div class="meter"><i id="meter"></i></div>
+              <p class="err" id="bootErr" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="how" class="how">
+    <h2>How it runs without a server</h2>
+    <p><a href="https://pyodide.org/" rel="noopener">Pyodide</a>, which is Python compiled to WebAssembly, runs the Flask app and a SQLite database in a background thread of your browser, and every link and form goes to it instead of to a server. It is the same copy that the Swamp Services demo loads, and when you close the tab everything goes back to the start.</p>
+    <p>Everyone in the demo is made up, and so are the campus groups and the numbers of the counseling center. The national groups and help lines are real, and their links open in a new tab.</p>
+  </section>
+</main>
+
+<footer class="foot"><p>The original app was a group project by Ricardo Carvalheira, James Min and Mihir Patel, from March 2023.</p></footer>
+<div class="band rev" aria-hidden="true"></div>
+<script src="assets/emulator.js"></script>
+<script src="assets/hostbar.js"></script>
+</body>
+</html>

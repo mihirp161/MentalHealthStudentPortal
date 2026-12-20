@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
+{% for n, text, unread in items %}
+<div class="notification{{ ' unread' if unread }}">
+  <div class="row between"><strong>{{ text[0] }}</strong><span class="small muted">{{ n['created_at']|ago }}{% if unread %} <span class="badge badge-shared">New</span>{% endif %}</span></div>
+  <p class="small">{{ text[1] }}</p>
+  {% if n['kind'] == 'reminder' %}<p class="small"><a href="/me/checkin/">Take a check-in</a></p>
+  {% elif n['checkin_id'] %}<p class="small"><a href="/me/checkin/{{ n['checkin_id'] }}/">Open the check-in</a></p>{% endif %}
+</div>
+{% else %}<p class="empty muted">Nothing yet. When a counselor takes a check-in that you shared, you will see it here.</p>{% endfor %}
+<p class="small muted">A real counselor calls only from {{ phone() }} or writes from {{ COUNSELING.email }}, and says your call-back code at the start of a call. Hang up on anyone who asks you for money or passwords.</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import profile_fields %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<h1>Your profile</h1>
+<form class="panel" method="post" action="/me/profile/">{{ csrf_field() }}
+  <p class="muted small">Student ID <span class="mono">{{ s['id'] }}</span> and email <span class="mono">{{ s['email'] }}</span> cannot be changed here.</p>
+  {{ profile_fields(form) }}<button class="btn" type="submit">Save</button></form>
+<form class="panel" method="post" action="/me/preferences/">{{ csrf_field() }}<h2 style="margin-top:0">Your counselor</h2>
+  <p class="small muted">The counseling center tries to follow this, but it is not always possible. Counselors see it only when you share a check-in.</p>
+  <div class="grid2">
+  <div class="field"><label for="pref_gender">I would prefer to talk with</label><select id="pref_gender" name="pref_gender">
+  {% for value, label in genders %}<option value="{{ value }}" {{ 'selected' if (s['pref_gender'] or '') == value }}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="pref_language">In this language</label><select id="pref_language" name="pref_language">
+  {% for value, label in languages %}<option value="{{ value }}" {{ 'selected' if (s['pref_language'] or '') == value }}>{{ label }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="field"><label for="pref_language_other">If another language, which one</label><input type="text" id="pref_language_other" name="pref_language_other" maxlength="{{ other_max }}" value="{{ s['pref_language_other'] or '' }}"></div>
+  <label class="check"><input type="checkbox" name="interpreter_ok" value="1" {{ 'checked' if s['interpreter_ok'] }}>An interpreter is fine if no counselor speaks my language</label>
+  <button class="btn ghost" type="submit">Save my preferences</button></form>
+<form class="panel" method="post" action="/me/password/">{{ csrf_field() }}<h2 style="margin-top:0">Change the password</h2>
+  <div class="grid2"><div class="field"><label for="current">Current password</label><input type="password" id="current" name="current" required autocomplete="current-password"></div>
+  <div class="field"><label for="new">New password</label><input type="password" id="new" name="new" required minlength="8" autocomplete="new-password"></div></div>
+  <button class="btn ghost" type="submit">Change the password</button></form>
+<form class="panel" method="post" action="/me/delete/">{{ csrf_field() }}<h2 style="margin-top:0">Delete the account</h2>
+  <p>This removes your profile and every check-in you made. It cannot be undone. Type your student ID to confirm.</p>
+  <div class="row"><input type="text" name="confirm" placeholder="{{ s['id'] }}" style="max-width:12rem" autocomplete="off"><button class="btn danger" type="submit">Delete everything</button></div></form>
+{% endblock %}

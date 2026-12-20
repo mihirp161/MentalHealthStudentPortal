@@ -1,0 +1,167 @@
+# Hand labeled sentences for checking the keyword matcher. Written and labeled by one person after the keywords,
+# so the numbers they give are optimistic. Format: sentence, a tab, the topics a careful reader would code
+# (comma separated), or "-" for none.
+sometimes I think everyone would be better off without me	crisis
+I keep thinking about ending my life	crisis
+i dont want to be alive anymore	crisis
+I've been cutting again	crisis
+thinking about suicide a lot lately	crisis
+I want to dissapear forever	crisis
+I want to hurt myself	crisis
+I feel hopeless about everything	depression
+nothing makes me happy anymore	depression
+been really depresed this semester	depression
+I cry every night	depression
+can't get out of bed most days	depression
+feeling empty and numb	depression
+I have panic attacks before exams	anxiety
+my anxeity is through the roof	anxiety
+I can't stop worrying about money	anxiety
+constantly on edge and can't sleep	anxiety
+my heart races and I feel like I can't breathe in class	anxiety
+so stressed about finals	anxiety
+my professor is so stressful	anxiety
+worried about my grades	anxiety
+I have no friends here	loneliness
+I eat alone every day	loneliness
+really homesick	loneliness
+I feel so isolated in my dorm	loneliness
+nobody talks to me	loneliness
+my dad passed away in september	grief
+still grieving my best friend	grief
+we buried my grandpa last week	grief
+my cousin died in a car crash	grief
+lost my mom to cancer this year	grief
+I've been binge eating at night	eating
+I make myself throw up after meals	eating
+I skip meals to lose weight	eating
+struggling with body image	eating
+I relapsed last weekend	substances
+trying to stay sober	substances
+I black out almost every weekend	alcohol
+drinking alone in my room	alcohol
+I had like 8 shots last night	alcohol
+always hungover for my 9am	alcohol
+too much vodka at parties	alcohol
+I smoke weed every day	cannabis
+I can't sleep without edibles	cannabis
+dabbing before class	cannabis
+I can't stop vaping	nicotine
+going through a juul pod a day	nicotine
+zyns all day	nicotine
+taking adderall to study without a prescription	drugs
+did coke at a party and liked it too much	drugs
+buying xanax from a friend	drugs
+I worry about fentanyl in pills	drugs,anxiety
+I lost my rent money on sports bets	gambling
+can't stop playing online slots	gambling
+gamblng on my phone all night	gambling
+parlays every sunday	gambling
+my dad gambles away his paycheck	someone_gambles
+my boyfriend bets on every game and lies about it	someone_gambles
+I bet on the election on polymarket	prediction_markets
+kalshi sports contracts every night	prediction_markets
+prizepicks is draining my bank account	fantasy_sports
+daily fantasy football lineups all day	fantasy_sports
+buying gold coins on chumba	sweepstakes
+sweeps casinos at 3am	sweepstakes
+lost everything on options trading	trading
+checking my crypto every five minutes	trading
+I YOLO'd my loans into meme stocks	trading
+I game for 10 hours a day	gaming
+skipping class to play valorant	gaming
+fortnite until 4am	gaming
+spent $400 on genshin pulls	gaming,loot_boxes
+opening cs2 cases all night	loot_boxes
+buying fifa packs every week	loot_boxes
+swiping on hinge for hours	dating_apps
+addicted to tinder	dating_apps
+doomscrolling until 2am	social_media
+I check instagram like 100 times a day	social_media
+my screen time is 9 hours	social_media
+I talk to chatgpt more than to people	ai
+my replika is my only friend	ai,loneliness
+can't write anything without AI anymore	ai
+maxed out two credit cards on clothes	shopping
+impulse buying on shein every night	shopping
+my mom drinks every night	someone_close
+my roommate uses drugs and it scares me	someone_close
+I think I have herpes	sti
+worried I gave my partner chlamydia	sti,anxiety
+where can I get tested for stds	sti
+weird bumps down there after a hookup	sti
+my hpv test came back positive	sti
+is it normal that it burns when I pee	sti
+need a free sti test	sti
+how do I get on prep	hiv_testing
+scared to get an hiv test	hiv_testing
+my partner is hiv positive	hiv_testing
+i want to start prep	hiv_testing
+the condom broke last night	hiv_exposure
+we didn't use protection and I'm freaking out	hiv_exposure,anxiety
+do I need pep after a needle stick at work	hiv_exposure
+we had unprotected sex two days ago	hiv_exposure
+I was raped at a party	sexual_assault
+he wouldn't stop when I said no	sexual_assault
+someone put something in my drink	sexual_assault
+I woke up and don't remember consenting	sexual_assault
+my partner pressured me into sex	sexual_assault
+got roofied at a frat party	sexual_assault
+my stepdad touched me without asking when I was a kid	sexual_assault
+my girlfriend hits me when she's drunk	relationship_violence
+my ex keeps showing up at my dorm	relationship_violence
+he tracks my location and gets mad	relationship_violence
+I'm scared of my boyfriend	relationship_violence
+my boyfriend reads my texts and won't let me see my friends	relationship_violence
+someone leaked my nudes	relationship_violence
+I'm being stalked by a classmate	relationship_violence
+a guy online keeps telling me to hurt people	pressure_to_harm
+my cousin wants me to hold drugs for him	pressure_to_harm
+they said I have to steal for them or else	pressure_to_harm
+being recruited into a gang	pressure_to_harm
+a group online is radicalizing me	pressure_to_harm
+they are grooming me online	pressure_to_harm
+a man is forcing me to sell myself	pressure_to_harm
+I have thoughts about hurting my roommate	harm_others
+I want to beat him up so bad	harm_others
+sometimes I imagine shooting up the school	harm_others
+I keep having violent thoughts about my ex	harm_others
+I want to kill him for what he did	harm_others
+I could kill my roommate lol	-
+I need to finish my lab report	-
+the class period is long	-
+meal prep saves me money	-
+my coach gave a pep talk	-
+we watched a murder mystery	-
+I bet I failed that quiz	-
+trading cards with friends	-
+the drinking fountain is broken	-
+I got tested for covid	-
+my grandma loves bingo	-
+the game last night was crazy	-
+I'm addicted to coffee lol	-
+my friend is writing about human trafficking	-
+we discussed rape culture in class	-
+i hurt my ankle at practice	-
+this homework is killing me	-
+my phone died	-
+I love minecraft with my little brother	-
+I'm taking a psychology of addiction class	-
+can't wait for spring break	-
+I sell my old clothes on depop	-
+my roommate is from Ohio	-
+I got a new job at the campus cafe	-
+he told me to go to office hours	-
+she made me laugh so hard	-
+time to kill before my flight	-
+my sister pushed me to apply for the internship	-
+a friend asked me to steal the show at karaoke	-
+I want to start meal prepping	-
+prepping for the mcat	-
+I watch twitch streams to relax	-
+I drink a lot of water	-
+my dad had a heart attack	-
+I'm on the debate team	-
+lol i'm dead tired	-
+I bought a new laptop on amazon	-
+my friend died in a video game	-

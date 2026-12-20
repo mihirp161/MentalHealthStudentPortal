@@ -1,0 +1,205 @@
+{
+ "experiment": "failures",
+ "machine": {
+  "python": "3.12.3",
+  "implementation": "CPython",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "machine": "x86_64"
+ },
+ "seconds": 85.32670092582703,
+ "data": [
+  {
+   "order": 4,
+   "seed": 1,
+   "inserted": 59,
+   "error": "IndexError"
+  },
+  {
+   "order": 4,
+   "seed": 2,
+   "inserted": 52,
+   "error": "IndexError"
+  },
+  {
+   "order": 4,
+   "seed": 3,
+   "inserted": 43,
+   "error": "IndexError"
+  },
+  {
+   "order": 4,
+   "seed": 4,
+   "inserted": 64,
+   "error": "IndexError"
+  },
+  {
+   "order": 4,
+   "seed": 5,
+   "inserted": 40,
+   "error": "IndexError"
+  },
+  {
+   "order": 8,
+   "seed": 1,
+   "inserted": 177,
+   "error": "IndexError"
+  },
+  {
+   "order": 8,
+   "seed": 2,
+   "inserted": 181,
+   "error": "IndexError"
+  },
+  {
+   "order": 8,
+   "seed": 3,
+   "inserted": 174,
+   "error": "IndexError"
+  },
+  {
+   "order": 8,
+   "seed": 4,
+   "inserted": 175,
+   "error": "IndexError"
+  },
+  {
+   "order": 8,
+   "seed": 5,
+   "inserted": 171,
+   "error": "IndexError"
+  },
+  {
+   "order": 16,
+   "seed": 1,
+   "inserted": 726,
+   "error": "IndexError"
+  },
+  {
+   "order": 16,
+   "seed": 2,
+   "inserted": 762,
+   "error": "IndexError"
+  },
+  {
+   "order": 16,
+   "seed": 3,
+   "inserted": 759,
+   "error": "IndexError"
+  },
+  {
+   "order": 16,
+   "seed": 4,
+   "inserted": 720,
+   "error": "IndexError"
+  },
+  {
+   "order": 16,
+   "seed": 5,
+   "inserted": 706,
+   "error": "IndexError"
+  },
+  {
+   "order": 32,
+   "seed": 1,
+   "inserted": 2724,
+   "error": "IndexError"
+  },
+  {
+   "order": 32,
+   "seed": 2,
+   "inserted": 2947,
+   "error": "IndexError"
+  },
+  {
+   "order": 32,
+   "seed": 3,
+   "inserted": 2854,
+   "error": "IndexError"
+  },
+  {
+   "order": 32,
+   "seed": 4,
+   "inserted": 2943,
+   "error": "IndexError"
+  },
+  {
+   "order": 32,
+   "seed": 5,
+   "inserted": 3028,
+   "error": "IndexError"
+  },
+  {
+   "order": 64,
+   "seed": 1,
+   "inserted": 11470,
+   "error": "IndexError"
+  },
+  {
+   "order": 64,
+   "seed": 2,
+   "inserted": 11316,
+   "error": "IndexError"
+  },
+  {
+   "order": 64,
+   "seed": 3,
+   "inserted": 12026,
+   "error": "IndexError"
+  },
+  {
+   "order": 64,
+   "seed": 4,
+   "inserted": 11608,
+   "error": "IndexError"
+  },
+  {
+   "order": 64,
+   "seed": 5,
+   "inserted": 11833,
+   "error": "IndexError"
+  },
+  {
+   "order": 128,
+   "seed": 1,
+   "inserted": 47770,
+   "error": "IndexError"
+  },
+  {
+   "order": 128,
+   "seed": 2,
+   "inserted": 45662,
+   "error": "IndexError"
+  },
+  {
+   "order": 128,
+   "seed": 3,
+   "inserted": 45595,
+   "error": "IndexError"
+  },
+  {
+   "order": 128,
+   "seed": 4,
+   "inserted": 48190,
+   "error": "IndexError"
+  },
+  {
+   "order": 128,
+   "seed": 5,
+   "inserted": 45788,
+   "error": "IndexError"
+  },
+  {
+   "order": 500,
+   "seed": 1,
+   "inserted": 582549,
+   "error": "IndexError"
+  },
+  {
+   "order": 500,
+   "seed": 2,
+   "inserted": 598774,
+   "error": "IndexError"
+  }
+ ]
+}

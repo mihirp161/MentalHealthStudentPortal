@@ -1,0 +1,217 @@
+{
+ "experiment": "structures",
+ "machine": {
+  "python": "3.12.3",
+  "implementation": "CPython",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "machine": "x86_64"
+ },
+ "seconds": 38.299795389175415,
+ "data": [
+  {
+   "n": 99999,
+   "structure": "Hash table, original",
+   "build_s": 17.76187898500001,
+   "lookup_us": {
+    "median": 49.71031180000125,
+    "min": 48.90539239999896,
+    "max": 55.321822799999154
+   },
+   "slots": 131072,
+   "used": 135,
+   "longest": 5520,
+   "mean_compared": 1806.5922259222593
+  },
+  {
+   "n": 99999,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 6.521243311999996,
+   "lookup_us": {
+    "median": 56.517548400000805,
+    "min": 53.256840200000966,
+    "max": 67.8695547999979
+   },
+   "slots": 131072,
+   "used": 135,
+   "longest": 5520,
+   "mean_compared": 1806.5922259222593
+  },
+  {
+   "n": 99999,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.36810880800000234,
+   "lookup_us": {
+    "median": 1.0744458000004897,
+    "min": 1.0384415999993735,
+    "max": 1.1804975999979206
+   },
+   "slots": 131072,
+   "used": 68916,
+   "longest": 6,
+   "mean_compared": 1.4048040480404804
+  },
+  {
+   "n": 99999,
+   "structure": "B-tree order 500, original",
+   "build_s": 4.014454849999993,
+   "lookup_us": {
+    "median": 40.179508400001396,
+    "min": 38.922421600000234,
+    "max": 44.20542500000124
+   }
+  },
+  {
+   "n": 99999,
+   "structure": "B-tree order 500, binary search in nodes",
+   "build_s": 0.23018912899999577,
+   "lookup_us": {
+    "median": 1.0727610000003551,
+    "min": 0.8435929999990321,
+    "max": 1.122902000000181
+   }
+  },
+  {
+   "n": 99999,
+   "structure": "B-tree order 32",
+   "build_s": 0.16780704500000354,
+   "lookup_us": {
+    "median": 0.8120632000014893,
+    "min": 0.804529800001319,
+    "max": 0.828345200000058
+   }
+  },
+  {
+   "n": 99999,
+   "structure": "Sorted list and bisect",
+   "build_s": 0.025211489000000142,
+   "lookup_us": {
+    "median": 0.5258923999974741,
+    "min": 0.5103695999991942,
+    "max": 0.5346500000001697
+   }
+  },
+  {
+   "n": 99999,
+   "structure": "Python dict",
+   "build_s": 0.010460156999997139,
+   "lookup_us": {
+    "median": 0.031162199999812405,
+    "min": 0.029876400000716785,
+    "max": 0.07019859999957134
+   }
+  },
+  {
+   "n": 99999,
+   "structure": "SQLite primary key",
+   "build_s": 0.12344366700000364,
+   "lookup_us": {
+    "median": 1.942581800000198,
+    "min": 1.9206340000010866,
+    "max": 2.0021099999979697
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "Hash table, original",
+   "build_s": 0.4746711649999895,
+   "lookup_us": {
+    "median": 6.895681200001036,
+    "min": 6.322822599997835,
+    "max": 7.592865200001597
+   },
+   "slots": 32768,
+   "used": 127,
+   "longest": 670,
+   "mean_compared": 222.0048
+  },
+  {
+   "n": 20000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 0.2697529670000023,
+   "lookup_us": {
+    "median": 5.161264200000915,
+    "min": 4.864181400000689,
+    "max": 13.826194000000669
+   },
+   "slots": 32768,
+   "used": 127,
+   "longest": 670,
+   "mean_compared": 222.0048
+  },
+  {
+   "n": 20000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.06607032199998741,
+   "lookup_us": {
+    "median": 0.9680810000020301,
+    "min": 0.948314199999345,
+    "max": 1.244416400001569
+   },
+   "slots": 32768,
+   "used": 15613,
+   "longest": 5,
+   "mean_compared": 1.25155
+  },
+  {
+   "n": 20000,
+   "structure": "B-tree order 500, original",
+   "build_s": 0.6500085539999958,
+   "lookup_us": {
+    "median": 26.67708059999825,
+    "min": 21.72032500000114,
+    "max": 40.14979519999997
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "B-tree order 500, binary search in nodes",
+   "build_s": 0.03064926999999784,
+   "lookup_us": {
+    "median": 0.5638054000002057,
+    "min": 0.5400731999998243,
+    "max": 0.6064773999980844
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "B-tree order 32",
+   "build_s": 0.02838538899999321,
+   "lookup_us": {
+    "median": 0.5918930000007094,
+    "min": 0.5774733999999171,
+    "max": 0.6354110000017954
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "Sorted list and bisect",
+   "build_s": 0.0040833659999890415,
+   "lookup_us": {
+    "median": 0.3875590000006923,
+    "min": 0.37094520000096054,
+    "max": 0.4390682000007473
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "Python dict",
+   "build_s": 0.00101767300000688,
+   "lookup_us": {
+    "median": 0.036786399999755304,
+    "min": 0.034622600000489,
+    "max": 0.06294140000022708
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "SQLite primary key",
+   "build_s": 0.02287484900000436,
+   "lookup_us": {
+    "median": 1.8827277999974967,
+    "min": 1.7554335999989235,
+    "max": 2.118804200000568
+   }
+  }
+ ]
+}

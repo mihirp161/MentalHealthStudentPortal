@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Mental Health Student Portal{% endblock %}</title>
+<link rel="stylesheet" href="{{ static_url('portal.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Mental Health Student Portal</a>
+  <nav>
+    {% if role == 'student' %}
+      <a href="/me/">Check-ins</a><a href="/me/notifications/">Notifications{% if unread %} <span class="count" aria-label="{{ unread }} new">{{ unread }}</span>{% endif %}</a><a href="/me/profile/">Profile</a>
+    {% elif role == 'staff' %}
+      <a href="/staff/">Queue</a><a href="/staff/trends/">Trends</a><a href="/staff/lookup/">Find a student</a><a href="/staff/students/new/">Register a student</a>
+    {% else %}
+      <a href="/">Sign in</a><a href="/register/">Register</a>
+    {% endif %}
+    <a href="/community/">Community</a><a href="/math/">Screening math</a><a href="/benchmarks/">Benchmarks</a><a href="/about/">About</a>
+    {% if role %}<form method="post" action="/logout/">{{ csrf_field() }}<button class="linkbtn" type="submit">Sign out</button></form>{% endif %}
+  </nav>
+</header>
+<main class="wrap {% block width %}{% endblock %}">
+{% for message in get_flashed_messages() %}<div class="notice">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site">This is a course project and it does not give medical advice. It uses the colors of the University of Florida, but the university is not part of it and does not endorse it. <a href="/about/">Sources and credits</a></footer>
+</body>
+</html>

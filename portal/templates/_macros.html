@@ -1,0 +1,74 @@
+{% macro badge(u) %}<span class="badge badge-{{ u }}">{{ URGENCY_LABEL[u] }}</span>{% endmacro %}
+{% macro profile_fields(form, with_email=False) %}
+<div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" required value="{{ form['name'] or '' }}"></div>
+{% if with_email %}<div class="grid2"><div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required value="{{ form['email'] or '' }}"></div>
+<div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" value="{{ form['phone'] or '' }}"></div></div>
+{% else %}<div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" value="{{ form['phone'] or '' }}"></div>{% endif %}
+<div class="grid2">
+<div class="field"><label for="dob">Date of birth</label><input type="date" id="dob" name="dob" value="{{ form['dob'] or '' }}"></div>
+<div class="field"><label for="academic_level">Year</label><select id="academic_level" name="academic_level">
+{% for lv in ['', 'Freshman', 'Sophomore', 'Junior', 'Senior', 'Graduate'] %}<option value="{{ lv }}" {{ 'selected' if (form['academic_level'] or '') == lv }}>{{ lv or 'Prefer not to say' }}</option>{% endfor %}
+</select></div></div>
+<div class="grid2">
+<div class="field"><label for="institution">School</label><input type="text" id="institution" name="institution" value="{{ form['institution'] or '' }}"></div>
+<div class="field"><label for="area_of_interest">Area of study</label><input type="text" id="area_of_interest" name="area_of_interest" value="{{ form['area_of_interest'] or '' }}"></div></div>
+{% endmacro %}
+
+{% macro crisis_panel(crisis) %}
+<div class="crisis"><h2>{{ crisis.headline }}</h2><ul>{% for name, text in crisis.lines %}<li><strong>{{ name }}</strong>. {{ text }}</li>{% endfor %}</ul></div>
+{% endmacro %}
+
+{% macro scam_notice() %}
+<div class="scam">
+  <h3>How to tell that it is really us</h3>
+  <ul>
+    <li>Counselors call from <strong class="mono">{{ phone() }}</strong> or write from <strong class="mono">{{ COUNSELING.email }}</strong>, and from nowhere else.</li>
+    <li>At the start of a call, the counselor tells you your <strong>call-back code</strong>. It appears in your notifications once a counselor takes your check-in.</li>
+    <li>We never ask for money or gift cards, and we never ask for your bank details, your Social Security number or your password. We also never threaten you with the police or with your grades.</li>
+    <li>Caller ID can be faked. If a caller does not know your code, hang up and call {{ phone() }} yourself.</li>
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro confidentiality() %}
+<div class="draft">
+  <h3>What stays confidential <span class="badge">Draft</span></h3>
+  <p class="small">Counselors keep what you tell them private, but the law sets some limits. A counselor may have to act when someone is in serious danger, when a child or a dependent adult is being abused, or when a court orders it, and that can mean calling emergency services. When they can, they will tell you what they are doing.</p>
+  <p class="small">This portal never sends anything to the police, to the government or to any watch list on its own. A person reads what you share and decides with you what happens next.</p>
+  <p class="small muted">This text is only a placeholder until the legal and clinical advisors of the counseling center write the real one.</p>
+</div>
+{% endmacro %}
+
+{% macro risk_heading(topic) %}{% if topic == 'pressure_to_harm' %}It sounds like someone may be pushing you to break the law or hurt someone{% else %}It sounds like you may be having thoughts of hurting someone{% endif %}{% endmacro %}
+
+{% macro risk_info(topics) %}
+<div class="risk">
+  <h2>{{ risk_heading('pressure_to_harm' if 'pressure_to_harm' in topics else 'harm_others') }}</h2>
+  <p>You are not in trouble for asking. If anyone is in danger right now, call 911. The lines below are free and confidential, and a counselor can talk with you today if you write about it in a check-in and choose <em>contact me today</em>.</p>
+  {{ confidentiality() }}
+</div>
+{% endmacro %}
+
+{% macro group_card(g) %}
+<div class="group{{ ' campus' if g.campus }}{{ ' line' if g.line }}">
+  <div class="row"><strong>{{ g.name }}</strong>
+    {% if g.campus %}<span class="tag">{{ 'Demo campus, made up' if demo() else CAMPUS }}</span>{% elif g.line %}<span class="tag">Call or text</span>{% else %}<span class="tag">National</span>{% endif %}</div>
+  <p class="small">{{ g.what }}</p>
+  <p class="small muted">{{ g.how }}{% for label, url in g.links or [] %} <span aria-hidden="true">&middot;</span> <a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>{% endfor %}</p>
+</div>
+{% endmacro %}
+
+{% macro suggestion_list(s) %}
+{% for g in s.groups %}{{ group_card(g) }}{% endfor %}
+{% endmacro %}
+
+{% macro note_list(notes) %}
+{% for topic, text, sources in notes %}
+<div class="now">
+  <strong>{{ TOPIC_LABELS[topic] }}</strong>
+  <p class="small">{{ text }}</p>
+  <p class="small muted">Source: {% for name, url in sources %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{{ '; ' if not loop.last }}{% endfor %}. Checked {{ CHECKED }}.</p>
+</div>
+{% endfor %}
+<p class="small muted">This is general information and it is not medical advice.</p>
+{% endmacro %}

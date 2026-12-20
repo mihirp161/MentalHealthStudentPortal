@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% from "_macros.html" import crisis_panel, suggestion_list, note_list, risk_info %}
+{% block title %}Community{% endblock %}
+{% block content %}
+<h1>Support groups</h1>
+<p>Here you can find groups and help lines on campus and in the whole country, and what you can do in the meantime. You can use them with or without a counselor.</p>
+<form class="panel" method="get" action="/community/">
+  <label for="q">Describe it in a few words</label>
+  <div class="row"><input type="text" id="q" name="q" value="{{ q }}" maxlength="200" placeholder="For example: sports betting, my dad drinks, herpes, homesick" style="flex:1;min-width:14rem"><button class="btn" type="submit">Search</button></div>
+  <p class="muted small" style="margin:.5rem 0 0">Typos are fine. The portal does not store what you type here.</p>
+</form>
+{% if s.crisis %}{{ crisis_panel(crisis_lines) }}{% endif %}
+{% if s.risk %}{{ risk_info(s.risk) }}{% endif %}
+{% if q and not s.topics %}
+<p>Nothing matched <strong>{{ q }}</strong>. Try one or two words, or pick a topic below. A counselor can help with anything that is not on this list.</p>
+{% endif %}
+{% if s.topics %}
+<p class="small muted">{% if q %}Found in what you typed:{% elif basis %}Based on your check-in from {{ basis|nice_date }}:{% else %}Topics:{% endif %}
+{% for t in s.topics %}<span class="tag">{{ TOPIC_LABELS[t] }}</span>{% endfor %}</p>
+{% if s.notes %}<h2>What you can do now</h2>{{ note_list(s.notes) }}{% endif %}
+{% if s.groups %}<h2>Groups and lines</h2>{{ suggestion_list(s) }}{% endif %}
+{% endif %}
+<h2>All topics</h2>
+{% for area, items in areas %}{% if items %}
+<p class="checks-title">{{ area }}</p>
+<div class="chips">{% for key, label in items %}<a class="badge{{ ' badge-shared' if key in picked }}" href="/community/?t={{ key }}">{{ label }}</a>{% endfor %}</div>
+{% endif %}{% endfor %}
+{% endblock %}

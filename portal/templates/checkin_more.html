@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% from "_macros.html" import crisis_panel %}
+{% block title %}A few more questions{% endblock %}
+{% block content %}
+{% if crisis %}{{ crisis_panel(crisis) }}{% endif %}
+<h1>A few more questions</h1>
+<p>Please answer what you can. You can skip any part and nothing is sent to anyone.</p>
+<form method="post" action="/me/checkin/{{ c['id'] }}/more/">
+{{ csrf_field() }}
+
+{% if sections.cssrs %}
+<div class="panel">
+  <h2>About thoughts of suicide</h2>
+  <p class="muted small">Questions 1 to 5 are about the past month. If you answer no to question 2, go straight to question 6.</p>
+  {% for key, text in cssrs %}
+  <fieldset><legend>{{ loop.index if key != 'q6_recent' else '6b' }}. {{ text }}{% if key == 'q6_recent' %} <span class="muted small">(only if you answered yes to question 6)</span>{% elif key in ('q3', 'q4', 'q5') %} <span class="muted small">(only if you answered yes to question 2)</span>{% endif %}</legend>
+  <div class="pills">{% for value, label in yes_no %}<label class="pill"><input type="radio" name="cssrs_{{ key }}" value="{{ value }}" {{ 'checked' if f.cssrs.get(key) == value }}><span>{{ label }}</span></label>{% endfor %}</div></fieldset>
+  {% endfor %}
+  <p class="muted small">These questions are from the C-SSRS screener. If you are in danger right now, call or text 988, or call 911.</p>
+</div>
+{% endif %}
+
+{% if sections.taps2 %}
+<div class="panel">
+  <h2>Substances in the past 3 months</h2>
+  <p class="muted small">Answer the first question of each part. The questions under it are only for a yes.</p>
+  {% for key, label, first, more in sections.taps2 %}{% set got = f.taps2.get(key, []) %}
+  <fieldset><legend>{{ label }}: {{ first }}</legend>
+  <div class="pills">{% for value, yl in yes_no %}<label class="pill"><input type="radio" name="taps2_{{ key }}_0" value="{{ value }}" {{ 'checked' if got and got[0] == value }}><span>{{ yl }}</span></label>{% endfor %}</div>
+  {% if key == 'tobacco' %}<p class="muted small" style="margin:.4rem 0 0">This part asks about cigarettes only. If you only vape, answer no; your answer about vaping above still counts.</p>{% endif %}
+  {% for q in more %}{% set i = loop.index %}
+  <div class="sub"><p class="small">If yes: {{ q }}</p>
+  <div class="pills">{% for value, yl in yes_no %}<label class="pill"><input type="radio" name="taps2_{{ key }}_{{ i }}" value="{{ value }}" {{ 'checked' if got|length > i and got[i] == value }}><span>{{ yl }}</span></label>{% endfor %}</div></div>
+  {% endfor %}
+  {% if key == 'other' %}<div class="sub field"><label for="taps2_other_what" class="small">If yes: {{ other_what }}</label><input type="text" id="taps2_other_what" name="taps2_other_what" maxlength="{{ other_max }}" value="{{ f.other_drug }}"></div>{% endif %}
+  </fieldset>
+  {% endfor %}
+  <p class="muted small">These questions are TAPS-2, from the TAPS Tool of the National Institute on Drug Abuse.</p>
+</div>
+{% endif %}
+
+{% for key, t, items in sections.tests %}{% set got = f.tests.get(key, []) %}
+<div class="panel">
+  <h2>{{ t.label }}</h2>
+  <p class="muted small">{{ instruction }}{% if t.scope %} {{ t.scope }}{% endif %}</p>
+  {% for q in items %}{% set i = loop.index0 %}
+  <fieldset><legend>{{ loop.index }}. {{ q }}</legend>
+  <div class="pills">{% for value, label in scale %}<label class="pill"><input type="radio" name="test_{{ key }}_{{ i }}" value="{{ value }}" {{ 'checked' if got and got[i] == value }}><span>{{ label }}</span></label>{% endfor %}</div></fieldset>
+  {% endfor %}
+  <p class="muted small">{% if t.validated %}These questions are the {{ t.name }} ({{ t.cite }}).{% else %}These questions are adapted from the Social Media Disorder Test (Wartberg and colleagues, 2023), and this version is not validated.{% endif %} The test only counts when you answer all four questions.</p>
+</div>
+{% endfor %}
+
+<div class="row">
+  <button class="btn" type="submit">Save and see my results</button>
+  <button class="btn ghost" type="submit" name="skip" value="1">Skip these questions</button>
+</div>
+</form>
+{% endblock %}

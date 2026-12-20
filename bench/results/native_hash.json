@@ -1,0 +1,377 @@
+{
+ "experiment": "hash",
+ "machine": {
+  "python": "3.12.3",
+  "implementation": "CPython",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "machine": "x86_64"
+ },
+ "seconds": 36.02525281906128,
+ "data": [
+  {
+   "n": 1000,
+   "structure": "Hash table, original",
+   "build_s": 0.011142034999998884,
+   "lookup_us": {
+    "median": 2.1253533999995966,
+    "min": 1.9294700000003218,
+    "max": 2.4492293999998083
+   },
+   "slots": 1024,
+   "used": 55,
+   "longest": 70,
+   "mean_compared": 23.911
+  },
+  {
+   "n": 1000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 0.0017027199999972709,
+   "lookup_us": {
+    "median": 0.9037996000003545,
+    "min": 0.8401159999991137,
+    "max": 1.2328949999997008
+   },
+   "slots": 1024,
+   "used": 55,
+   "longest": 70,
+   "mean_compared": 23.911
+  },
+  {
+   "n": 1000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.0015873509999977387,
+   "lookup_us": {
+    "median": 1.3121636000008152,
+    "min": 1.0779482000003782,
+    "max": 1.424323200001254
+   },
+   "slots": 1024,
+   "used": 612,
+   "longest": 5,
+   "mean_compared": 1.524
+  },
+  {
+   "n": 1000,
+   "structure": "Python dict",
+   "build_s": 0.00010078999999763028,
+   "lookup_us": {
+    "median": 0.0418985999999677,
+    "min": 0.04004740000027596,
+    "max": 0.05586320000077194
+   }
+  },
+  {
+   "n": 2000,
+   "structure": "Hash table, original",
+   "build_s": 0.019676640000000134,
+   "lookup_us": {
+    "median": 2.525779799999839,
+    "min": 2.5050606000007747,
+    "max": 2.627719999999556
+   },
+   "slots": 2048,
+   "used": 82,
+   "longest": 75,
+   "mean_compared": 26.02
+  },
+  {
+   "n": 2000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 0.005379557000004809,
+   "lookup_us": {
+    "median": 1.5395738000009374,
+    "min": 0.9930912000001513,
+    "max": 1.6877776000001177
+   },
+   "slots": 2048,
+   "used": 82,
+   "longest": 75,
+   "mean_compared": 26.02
+  },
+  {
+   "n": 2000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.006238488999997571,
+   "lookup_us": {
+    "median": 1.3796254000013164,
+    "min": 1.0517731999996727,
+    "max": 1.528059400000359
+   },
+   "slots": 2048,
+   "used": 1182,
+   "longest": 4,
+   "mean_compared": 1.5195
+  },
+  {
+   "n": 2000,
+   "structure": "Python dict",
+   "build_s": 0.00012077399999554927,
+   "lookup_us": {
+    "median": 0.04151979999988953,
+    "min": 0.04138159999911295,
+    "max": 0.05700520000004872
+   }
+  },
+  {
+   "n": 5000,
+   "structure": "Hash table, original",
+   "build_s": 0.09091834500000573,
+   "lookup_us": {
+    "median": 2.9094525999994403,
+    "min": 2.839773199998774,
+    "max": 3.2487562000000025
+   },
+   "slots": 8192,
+   "used": 85,
+   "longest": 296,
+   "mean_compared": 91.6182
+  },
+  {
+   "n": 5000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 0.014980753999999763,
+   "lookup_us": {
+    "median": 2.15457879999974,
+    "min": 2.132941400000732,
+    "max": 2.1673583999998414
+   },
+   "slots": 8192,
+   "used": 85,
+   "longest": 296,
+   "mean_compared": 91.6182
+  },
+  {
+   "n": 5000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.016932392000001073,
+   "lookup_us": {
+    "median": 1.3272406000012893,
+    "min": 1.1719188000000713,
+    "max": 1.4959372000006965
+   },
+   "slots": 8192,
+   "used": 3378,
+   "longest": 4,
+   "mean_compared": 1.404
+  },
+  {
+   "n": 5000,
+   "structure": "Python dict",
+   "build_s": 0.0002265109999939341,
+   "lookup_us": {
+    "median": 0.05266679999920143,
+    "min": 0.04912999999930889,
+    "max": 0.07315559999909738
+   }
+  },
+  {
+   "n": 10000,
+   "structure": "Hash table, original",
+   "build_s": 0.3141380920000003,
+   "lookup_us": {
+    "median": 6.6400323999999955,
+    "min": 6.009798200000205,
+    "max": 8.612454400000047
+   },
+   "slots": 16384,
+   "used": 91,
+   "longest": 615,
+   "mean_compared": 202.7077
+  },
+  {
+   "n": 10000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 0.06430086000000301,
+   "lookup_us": {
+    "median": 4.559752999999489,
+    "min": 4.363441200000295,
+    "max": 5.391323199999931
+   },
+   "slots": 16384,
+   "used": 91,
+   "longest": 615,
+   "mean_compared": 202.7077
+  },
+  {
+   "n": 10000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.02615101099999606,
+   "lookup_us": {
+    "median": 0.872853799999973,
+    "min": 0.823455999999112,
+    "max": 1.0345088000008218
+   },
+   "slots": 16384,
+   "used": 7477,
+   "longest": 4,
+   "mean_compared": 1.2966
+  },
+  {
+   "n": 10000,
+   "structure": "Python dict",
+   "build_s": 0.0005925450000034971,
+   "lookup_us": {
+    "median": 0.03555520000020351,
+    "min": 0.0331325999994192,
+    "max": 0.0565848000007918
+   }
+  },
+  {
+   "n": 20000,
+   "structure": "Hash table, original",
+   "build_s": 0.49993549500000256,
+   "lookup_us": {
+    "median": 8.922719199999563,
+    "min": 5.998332000000062,
+    "max": 11.271668000000545
+   },
+   "slots": 32768,
+   "used": 127,
+   "longest": 670,
+   "mean_compared": 222.0048
+  },
+  {
+   "n": 20000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 0.23040629900000198,
+   "lookup_us": {
+    "median": 10.145942399999797,
+    "min": 4.804043400000069,
+    "max": 10.526102800000103
+   },
+   "slots": 32768,
+   "used": 127,
+   "longest": 670,
+   "mean_compared": 222.0048
+  },
+  {
+   "n": 20000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.053306141999996726,
+   "lookup_us": {
+    "median": 0.8658715999999345,
+    "min": 0.8565422000003764,
+    "max": 0.9337801999990347
+   },
+   "slots": 32768,
+   "used": 15613,
+   "longest": 5,
+   "mean_compared": 1.25155
+  },
+  {
+   "n": 20000,
+   "structure": "Python dict",
+   "build_s": 0.0011799950000010995,
+   "lookup_us": {
+    "median": 0.03587820000063857,
+    "min": 0.03476220000067087,
+    "max": 0.07952020000061566
+   }
+  },
+  {
+   "n": 50000,
+   "structure": "Hash table, original",
+   "build_s": 3.430659857000002,
+   "lookup_us": {
+    "median": 21.72289100000029,
+    "min": 20.673353200000122,
+    "max": 22.138147800001207
+   },
+   "slots": 65536,
+   "used": 130,
+   "longest": 2623,
+   "mean_compared": 798.25372
+  },
+  {
+   "n": 50000,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 1.2442530020000007,
+   "lookup_us": {
+    "median": 21.926286999999434,
+    "min": 21.587613599999145,
+    "max": 26.94387599999999
+   },
+   "slots": 65536,
+   "used": 130,
+   "longest": 2623,
+   "mean_compared": 798.25372
+  },
+  {
+   "n": 50000,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.19213719999999768,
+   "lookup_us": {
+    "median": 1.0914842000005365,
+    "min": 1.036664000000087,
+    "max": 1.1181390000004399
+   },
+   "slots": 65536,
+   "used": 34715,
+   "longest": 6,
+   "mean_compared": 1.39158
+  },
+  {
+   "n": 50000,
+   "structure": "Python dict",
+   "build_s": 0.005006950999998594,
+   "lookup_us": {
+    "median": 0.07806999999928621,
+    "min": 0.06744559999987132,
+    "max": 0.11677679999877455
+   }
+  },
+  {
+   "n": 99999,
+   "structure": "Hash table, original",
+   "build_s": 16.887702975000003,
+   "lookup_us": {
+    "median": 55.597758800001884,
+    "min": 50.593862799999556,
+    "max": 80.69732440000053
+   },
+   "slots": 131072,
+   "used": 135,
+   "longest": 5520,
+   "mean_compared": 1806.5922259222593
+  },
+  {
+   "n": 99999,
+   "structure": "Hash table, same code, sum of characters",
+   "build_s": 6.527669367000001,
+   "lookup_us": {
+    "median": 58.12707100000125,
+    "min": 53.44634079999935,
+    "max": 62.031736599999476
+   },
+   "slots": 131072,
+   "used": 135,
+   "longest": 5520,
+   "mean_compared": 1806.5922259222593
+  },
+  {
+   "n": 99999,
+   "structure": "Hash table, FNV-1a",
+   "build_s": 0.387135102000002,
+   "lookup_us": {
+    "median": 1.1002912000009246,
+    "min": 1.0747066000021732,
+    "max": 1.1220743999984961
+   },
+   "slots": 131072,
+   "used": 68916,
+   "longest": 6,
+   "mean_compared": 1.4048040480404804
+  },
+  {
+   "n": 99999,
+   "structure": "Python dict",
+   "build_s": 0.009498254999996902,
+   "lookup_us": {
+    "median": 0.03752240000096663,
+    "min": 0.030627999998955602,
+    "max": 0.08843859999956294
+   }
+  }
+ ]
+}

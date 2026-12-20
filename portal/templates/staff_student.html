@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import badge, profile_fields %}
+{% block title %}{{ s['name'] }}{% endblock %}{% block width %}wide{% endblock %}
+{% block content %}
+<h1>{{ s['name'] }} <span class="muted mono" style="font-size:1rem">{{ s['id'] }}</span></h1>
+<div class="grid2">
+<div class="panel"><h2 style="margin-top:0">Record</h2><dl class="kv"><dt>Email</dt><dd>{{ s['email'] }}</dd><dt>Phone</dt><dd>{{ s['phone'] or '' }}</dd><dt>Born</dt><dd>{{ s['dob'] or '' }}</dd><dt>School</dt><dd>{{ s['institution'] or '' }}</dd><dt>Year</dt><dd>{{ s['academic_level'] or '' }}</dd><dt>Studies</dt><dd>{{ s['area_of_interest'] or '' }}</dd><dt>Counselor</dt><dd>{{ prefs or 'No preference' }}</dd></dl></div>
+<div class="panel"><h2 style="margin-top:0">Shared check-ins</h2>
+{% if rows %}{% if rows|length > 1 %}{{ chart|safe }}{% endif %}<table><tbody>{% for c in rows|reverse %}<tr><td><a href="/staff/case/{{ c['id'] }}/">{{ c['created_at']|nice_date }}</a></td><td class="num">{{ c['phq9_total'] }} / {{ c['gad7_total'] }}</td><td>{{ badge(c['urgency']) }}</td><td class="small muted">{{ c['status'] }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="muted">This student has not shared any check-in.</p>{% endif %}</div></div>
+<form class="panel" method="post" action="{{ action }}">{{ csrf_field() }}<h2 style="margin-top:0">Edit the record</h2>{{ profile_fields(form) }}<button class="btn ghost" type="submit">Save the changes</button></form>
+<form class="panel" method="post" action="/staff/students/{{ s['id'] }}/delete/">{{ csrf_field() }}<h2 style="margin-top:0">Delete the record</h2><p class="small">This removes the profile and all of its check-ins. Type the student ID to confirm.</p>
+<div class="row"><input type="text" name="confirm" placeholder="{{ s['id'] }}" style="max-width:12rem" autocomplete="off"><button class="btn danger" type="submit">Delete</button></div></form>
+{% endblock %}

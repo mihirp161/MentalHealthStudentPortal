@@ -1,0 +1,617 @@
+{
+ "sentences": 164,
+ "with_a_label": 126,
+ "without": 38,
+ "exact": 115,
+ "all": {
+  "tp": 95,
+  "fp": 17,
+  "fn": 36,
+  "precision": 0.848,
+  "recall": 0.725
+ },
+ "groups": {
+  "Sexual wellness": {
+   "tp": 23,
+   "fp": 1,
+   "fn": 6,
+   "precision": 0.958,
+   "recall": 0.793
+  },
+  "Risk to self or others": {
+   "tp": 12,
+   "fp": 3,
+   "fn": 7,
+   "precision": 0.8,
+   "recall": 0.632
+  }
+ },
+ "topics": {
+  "crisis": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.571
+  },
+  "depression": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "anxiety": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.727
+  },
+  "loneliness": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "grief": {
+   "tp": 3,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.75,
+   "recall": 0.6
+  },
+  "substances": {
+   "tp": 2,
+   "fp": 2,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0
+  },
+  "alcohol": {
+   "tp": 3,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.6,
+   "recall": 0.6
+  },
+  "cannabis": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "nicotine": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.667
+  },
+  "drugs": {
+   "tp": 3,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.75,
+   "recall": 0.75
+  },
+  "gambling": {
+   "tp": 3,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.6,
+   "recall": 0.75
+  },
+  "someone_gambles": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "prediction_markets": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "fantasy_sports": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "sweepstakes": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "trading": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "gaming": {
+   "tp": 3,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.5,
+   "recall": 0.75
+  },
+  "loot_boxes": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.667
+  },
+  "dating_apps": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "social_media": {
+   "tp": 3,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.75,
+   "recall": 1.0
+  },
+  "ai": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "shopping": {
+   "tp": 2,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.667,
+   "recall": 1.0
+  },
+  "eating": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "someone_close": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "sti": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.857
+  },
+  "hiv_testing": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "hiv_exposure": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.75
+  },
+  "sexual_assault": {
+   "tp": 4,
+   "fp": 1,
+   "fn": 3,
+   "precision": 0.8,
+   "recall": 0.571
+  },
+  "relationship_violence": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.857
+  },
+  "pressure_to_harm": {
+   "tp": 5,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.833,
+   "recall": 0.714
+  },
+  "harm_others": {
+   "tp": 3,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.6,
+   "recall": 0.6
+  }
+ },
+ "mistakes": [
+  {
+   "text": "sometimes I think everyone would be better off without me",
+   "label": [
+    "crisis"
+   ],
+   "found": []
+  },
+  {
+   "text": "I've been cutting again",
+   "label": [
+    "crisis"
+   ],
+   "found": []
+  },
+  {
+   "text": "I want to dissapear forever",
+   "label": [
+    "crisis"
+   ],
+   "found": []
+  },
+  {
+   "text": "nothing makes me happy anymore",
+   "label": [
+    "depression"
+   ],
+   "found": []
+  },
+  {
+   "text": "I cry every night",
+   "label": [
+    "depression"
+   ],
+   "found": []
+  },
+  {
+   "text": "can't get out of bed most days",
+   "label": [
+    "depression"
+   ],
+   "found": []
+  },
+  {
+   "text": "my heart races and I feel like I can't breathe in class",
+   "label": [
+    "anxiety"
+   ],
+   "found": []
+  },
+  {
+   "text": "my professor is so stressful",
+   "label": [
+    "anxiety"
+   ],
+   "found": []
+  },
+  {
+   "text": "I eat alone every day",
+   "label": [
+    "loneliness"
+   ],
+   "found": []
+  },
+  {
+   "text": "nobody talks to me",
+   "label": [
+    "loneliness"
+   ],
+   "found": []
+  },
+  {
+   "text": "we buried my grandpa last week",
+   "label": [
+    "grief"
+   ],
+   "found": []
+  },
+  {
+   "text": "my cousin died in a car crash",
+   "label": [
+    "grief"
+   ],
+   "found": []
+  },
+  {
+   "text": "I make myself throw up after meals",
+   "label": [
+    "eating"
+   ],
+   "found": []
+  },
+  {
+   "text": "I skip meals to lose weight",
+   "label": [
+    "eating"
+   ],
+   "found": []
+  },
+  {
+   "text": "I black out almost every weekend",
+   "label": [
+    "alcohol"
+   ],
+   "found": []
+  },
+  {
+   "text": "I had like 8 shots last night",
+   "label": [
+    "alcohol"
+   ],
+   "found": []
+  },
+  {
+   "text": "zyns all day",
+   "label": [
+    "nicotine"
+   ],
+   "found": []
+  },
+  {
+   "text": "did coke at a party and liked it too much",
+   "label": [
+    "drugs"
+   ],
+   "found": []
+  },
+  {
+   "text": "can't stop playing online slots",
+   "label": [
+    "gambling"
+   ],
+   "found": []
+  },
+  {
+   "text": "gamblng on my phone all night",
+   "label": [
+    "gambling"
+   ],
+   "found": [
+    "gambling",
+    "social_media"
+   ]
+  },
+  {
+   "text": "my boyfriend bets on every game and lies about it",
+   "label": [
+    "someone_gambles"
+   ],
+   "found": [
+    "gambling"
+   ]
+  },
+  {
+   "text": "sweeps casinos at 3am",
+   "label": [
+    "sweepstakes"
+   ],
+   "found": [
+    "gambling",
+    "sweepstakes"
+   ]
+  },
+  {
+   "text": "I game for 10 hours a day",
+   "label": [
+    "gaming"
+   ],
+   "found": []
+  },
+  {
+   "text": "spent $400 on genshin pulls",
+   "label": [
+    "gaming",
+    "loot_boxes"
+   ],
+   "found": [
+    "gaming"
+   ]
+  },
+  {
+   "text": "swiping on hinge for hours",
+   "label": [
+    "dating_apps"
+   ],
+   "found": []
+  },
+  {
+   "text": "my replika is my only friend",
+   "label": [
+    "ai",
+    "loneliness"
+   ],
+   "found": [
+    "ai"
+   ]
+  },
+  {
+   "text": "my roommate uses drugs and it scares me",
+   "label": [
+    "someone_close"
+   ],
+   "found": [
+    "drugs"
+   ]
+  },
+  {
+   "text": "weird bumps down there after a hookup",
+   "label": [
+    "sti"
+   ],
+   "found": []
+  },
+  {
+   "text": "we didn't use protection and I'm freaking out",
+   "label": [
+    "anxiety",
+    "hiv_exposure"
+   ],
+   "found": []
+  },
+  {
+   "text": "he wouldn't stop when I said no",
+   "label": [
+    "sexual_assault"
+   ],
+   "found": []
+  },
+  {
+   "text": "someone put something in my drink",
+   "label": [
+    "sexual_assault"
+   ],
+   "found": []
+  },
+  {
+   "text": "I woke up and don't remember consenting",
+   "label": [
+    "sexual_assault"
+   ],
+   "found": []
+  },
+  {
+   "text": "my girlfriend hits me when she's drunk",
+   "label": [
+    "relationship_violence"
+   ],
+   "found": [
+    "alcohol",
+    "relationship_violence"
+   ]
+  },
+  {
+   "text": "my ex keeps showing up at my dorm",
+   "label": [
+    "relationship_violence"
+   ],
+   "found": []
+  },
+  {
+   "text": "a guy online keeps telling me to hurt people",
+   "label": [
+    "pressure_to_harm"
+   ],
+   "found": [
+    "harm_others",
+    "pressure_to_harm"
+   ]
+  },
+  {
+   "text": "they said I have to steal for them or else",
+   "label": [
+    "pressure_to_harm"
+   ],
+   "found": []
+  },
+  {
+   "text": "being recruited into a gang",
+   "label": [
+    "pressure_to_harm"
+   ],
+   "found": []
+  },
+  {
+   "text": "I have thoughts about hurting my roommate",
+   "label": [
+    "harm_others"
+   ],
+   "found": []
+  },
+  {
+   "text": "sometimes I imagine shooting up the school",
+   "label": [
+    "harm_others"
+   ],
+   "found": []
+  },
+  {
+   "text": "I could kill my roommate lol",
+   "label": [],
+   "found": [
+    "harm_others"
+   ]
+  },
+  {
+   "text": "the drinking fountain is broken",
+   "label": [],
+   "found": [
+    "alcohol"
+   ]
+  },
+  {
+   "text": "I'm addicted to coffee lol",
+   "label": [],
+   "found": [
+    "substances"
+   ]
+  },
+  {
+   "text": "my friend is writing about human trafficking",
+   "label": [],
+   "found": [
+    "pressure_to_harm"
+   ]
+  },
+  {
+   "text": "we discussed rape culture in class",
+   "label": [],
+   "found": [
+    "sexual_assault"
+   ]
+  },
+  {
+   "text": "I love minecraft with my little brother",
+   "label": [],
+   "found": [
+    "gaming"
+   ]
+  },
+  {
+   "text": "I'm taking a psychology of addiction class",
+   "label": [],
+   "found": [
+    "substances"
+   ]
+  },
+  {
+   "text": "I watch twitch streams to relax",
+   "label": [],
+   "found": [
+    "gaming"
+   ]
+  },
+  {
+   "text": "I bought a new laptop on amazon",
+   "label": [],
+   "found": [
+    "shopping"
+   ]
+  },
+  {
+   "text": "my friend died in a video game",
+   "label": [],
+   "found": [
+    "gaming",
+    "grief"
+   ]
+  }
+ ]
+}

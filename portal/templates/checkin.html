@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% block title %}Check-in{% endblock %}
+{% block content %}
+<h1>A check-in</h1>
+<p>Nothing is sent to anyone when you submit this. You see your results first, and after that you decide if the counseling staff can see them.</p>
+<form method="post" action="/me/checkin/">
+{{ csrf_field() }}
+<div class="panel"><h2 style="margin-top:0">Over the last 2 weeks, how often have you been bothered by the following?</h2>
+{% for text in phq %}{% set i = loop.index0 %}
+<fieldset><legend>{{ loop.index }}. {{ text }}</legend><div class="pills">
+{% for value, label in answers %}<label class="pill"><input type="radio" name="phq{{ i }}" value="{{ value }}" {{ 'checked' if form.get('phq%d' % i) == value|string }} required><span>{{ label }}</span></label>{% endfor %}
+</div></fieldset>{% endfor %}</div>
+<div class="panel"><h2 style="margin-top:0">And over the same 2 weeks</h2>
+{% for text in gad %}{% set i = loop.index0 %}
+<fieldset><legend>{{ loop.index }}. {{ text }}</legend><div class="pills">
+{% for value, label in answers %}<label class="pill"><input type="radio" name="gad{{ i }}" value="{{ value }}" {{ 'checked' if form.get('gad%d' % i) == value|string }} required><span>{{ label }}</span></label>{% endfor %}
+</div></fieldset>{% endfor %}</div>
+
+<div class="panel"><h2 style="margin-top:0">AI, habits and substances</h2>
+<p class="muted small">Counselors only use these answers to find support that fits you, they never use them for discipline. For any question about substances you can choose "Prefer not to say".</p>
+<fieldset><legend>{{ ai_item }}</legend><div class="pills">
+{% for value, label in agree %}<label class="pill"><input type="radio" name="ai" value="{{ value }}" {{ 'checked' if form.get('ai') == value|string }} required><span>{{ label }}</span></label>{% endfor %}
+</div></fieldset>
+<fieldset><legend>I feel I am addicted to one or more things. Tick the ones that apply, or leave this part empty.</legend>
+{% for title, items in addiction_groups %}<p class="checks-title">{{ title }}</p>
+<div class="checks">{% for key, label in items %}<label class="check"><input type="checkbox" name="add" value="{{ key }}" {{ 'checked' if key in picked }}>{{ label }}</label>{% endfor %}</div>{% endfor %}
+<div class="field" style="margin:.6rem 0 0"><label for="add_other">Something else</label><input type="text" id="add_other" name="add_other" maxlength="{{ other_max }}" value="{{ form.get('add_other', '') }}" placeholder="For example: energy drinks, online shopping at night"></div>
+</fieldset>
+<h3 style="margin:1.2rem 0 .2rem">Substances</h3>
+{% for key, label, text, hint in taps %}
+<fieldset><legend>{{ text }}</legend>{% if hint %}<p class="muted small" style="margin:-.3rem 0 .5rem">{{ hint }}</p>{% endif %}<div class="pills">
+{% for value, flabel in frequency %}<label class="pill"><input type="radio" name="taps_{{ key }}" value="{{ value }}" {{ 'checked' if form.get('taps_' + key) == value|string }} required><span>{{ flabel }}</span></label>{% endfor %}
+</div></fieldset>{% endfor %}
+<p class="muted small">Depending on your answers, you may get a few follow-up questions after this.</p>
+</div>
+
+<div class="panel"><h2 style="margin-top:0">Is anything else going on?</h2><p class="muted small">This part is optional.</p>
+{% for key, label in context %}<label class="check"><input type="checkbox" name="ctx_{{ key }}" value="1" {{ 'checked' if form.get('ctx_' + key) }}>{{ label }}</label>{% endfor %}
+<div class="field" style="margin:1rem 0 0"><label for="note">Anything else on your mind? (optional)</label>
+<textarea id="note" name="note" rows="3" maxlength="{{ note_max }}" placeholder="In your own words. For example: worried about an STI test, my roommate drinks every night, homesick since I moved">{{ form.get('note', '') }}</textarea>
+<p class="muted small">The portal shows you what it found in your words before anything counts, and a counselor reads it only if you share the check-in.</p></div></div>
+<button class="btn" type="submit">See my results</button>
+</form>
+{% endblock %}

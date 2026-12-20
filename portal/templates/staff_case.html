@@ -1,0 +1,90 @@
+{% extends "base.html" %}{% from "_macros.html" import badge %}
+{% block title %}Case of {{ c['student_name'] }}{% endblock %}{% block width %}wide{% endblock %}
+{% block content %}
+<p class="small"><a href="/staff/">Back to the queue</a></p>
+<h1>{{ c['student_name'] }} <span class="muted mono" style="font-size:1rem">{{ c['student_id'] }}</span> {{ badge(c['urgency']) }}</h1>
+<p class="muted">Check-in from {{ c['created_at']|nice_date }}, shared {{ c['shared_at']|ago }}. Resource need: {{ NEEDS[c['need']]|lower }}. <a href="/staff/students/{{ c['student_id'] }}/">Open the record</a></p>
+{% if c['self_harm_risk'] %}<div class="crisis"><h2>The student answered the last PHQ-9 question</h2><p>The answer was <strong>{{ answers[phq[8][1]]|lower }}</strong>{% if f.cssrs %}, and the C-SSRS screener is <strong>{{ CSSRS_LABEL[f.cssrs.level] }}</strong>{% endif %}. The student saw the crisis lines on the results page. Reach out today.</p></div>{% endif %}
+{% if c['contact_today'] %}<div class="risk"><h2>The student asked to be contacted today</h2><p>They confirmed what the portal read in their own words.</p></div>{% endif %}
+
+<div class="grid2">
+<div class="panel">
+  <h2>What happens next</h2>
+  <p>The student was told that a counselor will reach out <strong>{{ promise.text }}</strong>{% if promise.text != 'today' %}, by {{ promise.due|day_name }}{% endif %}.{% if late %} <span class="badge badge-urgent">Past the promised date</span>{% endif %}</p>
+  {% if c['status'] == 'new' %}
+    <p class="small">When you take it, the student is notified with your name and a call-back code.</p>
+    <form method="post" action="/staff/case/{{ c['id'] }}/">{{ csrf_field() }}<input type="hidden" name="action" value="claim"><button class="btn" type="submit">Take the case</button></form>
+  {% elif c['status'] == 'assigned' %}
+    <p>Taken by <strong>{{ c['staff_name'] }}</strong> {{ c['taken_at']|ago }}. Call from {{ phone() }} and start the call with the code <strong class="code">{{ c['callback_code'] }}</strong>, so the student knows it is not a scam.</p>
+    <form method="post" action="/staff/case/{{ c['id'] }}/">{{ csrf_field() }}<input type="hidden" name="action" value="message">
+      <div class="field"><label for="body">Send a note to the student</label><textarea id="body" name="body" rows="3" maxlength="{{ message_max }}" placeholder="For example: I tried to call you this morning. I will try again tomorrow at 2 pm."></textarea>
+      <p class="muted small">The student sees this in the portal, so do not write anything that you would not want on a screen that someone else might see.</p></div>
+      <button class="btn ghost" type="submit">Send the note</button></form>
+  {% endif %}
+  {% if c['status'] != 'resolved' %}
+  <form method="post" action="/staff/case/{{ c['id'] }}/" style="margin-top:1rem">{{ csrf_field() }}<input type="hidden" name="action" value="resolve"><button class="btn small" type="submit">Close the case</button></form>
+  {% else %}<p>This case was closed {{ c['resolved_at']|ago }}.</p>{% endif %}
+  {% if messages %}<h3 style="margin-top:1.2rem">Notes sent</h3><div class="notes">{% for m in messages %}<div class="note"><div class="small muted">{{ m['staff_name'] }}, {{ m['created_at']|ago }}</div>{{ m['body'] }}</div>{% endfor %}</div>{% endif %}
+  <h3 style="margin-top:1.2rem">Counselor preferences</h3>
+  {% if prefs %}
+  <p class="small">The student asked for {{ prefs }}.</p>
+  {% if match.both %}<p class="small">Fits the request: {% for st in match.both %}{{ st['name'] }}{{ ', ' if not loop.last }}{% endfor %}.</p>{% endif %}
+  {% if match.gender %}<p class="small muted">Fits the gender only: {% for st in match.gender %}{{ st['name'] }}{{ ', ' if not loop.last }}{% endfor %}.</p>{% endif %}
+  {% if match.language %}<p class="small muted">Fits the language only: {% for st in match.language %}{{ st['name'] }}{{ ', ' if not loop.last }}{% endfor %}.</p>{% endif %}
+  {% if not match.both %}<p class="small">Nobody on the team fits the whole request.{% if 'interpreter' in prefs %} An interpreter is fine with the student.{% endif %}</p>{% endif %}
+  <p class="small muted">Nobody is assigned automatically. Whoever takes the case decides.</p>
+  {% else %}<p class="small muted">The student did not ask for anything.</p>{% endif %}
+</div>
+
+<div class="panel">
+  <h2>Scores</h2>
+  <p class="mono">PHQ-9 {{ c['phq9_total'] }} ({{ c['phq9_severity'] }}) and GAD-7 {{ c['gad7_total'] }} ({{ c['gad7_severity'] }})</p>
+  {% if tags %}<div>{% for t in tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+  {% if clicc %}<p class="small muted" style="margin-top:.6rem">CLICC concerns: {{ clicc|join(', ') }}</p>{% endif %}
+  {% if habits.asked %}
+  <h3 style="margin-top:1rem">AI, habits and substances</h3>
+  <dl class="kv">
+    <dt>AI statement</dt><dd>{{ habits.ai or 'Not answered' }}</dd>
+    {% for label, value, positive in habits.taps %}<dt>{{ label }}</dt><dd>{{ value }}{% if positive %} <span class="badge badge-elevated">Positive</span>{% endif %}</dd>{% endfor %}
+    <dt>Feels addicted to</dt><dd>{{ habits.addictions|join(', ') or 'Nothing ticked' }}</dd>
+  </dl>
+  {% endif %}
+  {% if f.taps2 %}
+  <h3 style="margin-top:1rem">TAPS-2, past 3 months</h3>
+  <table><tbody>{% for p in f.taps2 %}<tr><td>{{ p.label }}{% if p.what %}: {{ p.what }}{% endif %}</td><td class="num">{{ p.score }}</td><td>{{ p.level }}</td></tr>{% endfor %}</tbody></table>
+  <p class="small muted">Score per substance: 0 no use in the past 3 months, 1 problem use, 2 or more higher risk. Tobacco is about cigarettes only.</p>
+  {% endif %}
+  {% if f.tests %}
+  <h3 style="margin-top:1rem">Four question tests, past 12 months</h3>
+  <table><thead><tr><th>Habit</th><th class="num">Total (4 to 20)</th><th class="num">Criteria met</th><th>Test</th></tr></thead><tbody>
+  {% for t in f.tests %}<tr><td>{{ t.label }}</td><td class="num">{{ t.total }}</td><td class="num">{{ t.met }} of 4{% if t.positive %} <span class="badge badge-elevated">All</span>{% endif %}</td><td class="small">{{ t.name }}{% if not t.validated %}, not validated{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="small muted">A criterion is met by an answer of often or very often. Research counts all four as a positive result; there is no clinical cutoff.</p>
+  {% endif %}
+  {% if f.pending %}<p class="small muted">The student has not answered the follow-up questions yet.</p>{% endif %}
+</div>
+</div>
+
+{% if coded or c['note'] %}
+<div class="panel">
+  <h2>What the student wrote</h2>
+  {% if c['note'] %}<p class="quote">{{ c['note'] }}</p>{% endif %}
+  {% if coded %}
+  <table><thead><tr><th>Topic the portal read</th><th>Where</th><th>Tier</th><th>Need</th><th>CLICC</th><th>The student said</th></tr></thead><tbody>
+  {% for k in coded %}<tr><td>{{ k.label }}</td><td class="small">{{ k.field }}</td><td>{{ k.tier }}</td><td class="small">{{ k.need }}</td><td class="small">{{ k.clicc|join(', ') or 'no match' }}</td>
+  <td>{% if k.confirmed is none %}<span class="muted">not asked yet</span>{% elif k.confirmed %}confirmed{% else %}<strong>not what they meant</strong>{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+  <p class="small muted">A code the student marked as not meant does not count toward the urgency.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<details class="panel"><summary><strong>All answers</strong></summary>
+<table><tbody>
+{% for text, v in phq %}<tr><td>PHQ-9 {{ loop.index }}. {{ text }}</td><td>{{ answers[v] }}</td></tr>{% endfor %}
+{% for text, v in gad %}<tr><td>GAD-7 {{ loop.index }}. {{ text }}</td><td>{{ answers[v] }}</td></tr>{% endfor %}
+{% if f.cssrs %}{% for text, v in f.cssrs.answers %}<tr><td>C-SSRS {{ loop.index if loop.index < 7 else '6b' }}. {{ text }}</td><td>{{ v }}</td></tr>{% endfor %}{% endif %}
+{% for p in f.taps2 %}{% for text, v in p.answers %}<tr><td>TAPS-2 {{ p.label }}. {{ text }}</td><td>{{ v }}</td></tr>{% endfor %}{% endfor %}
+{% for t in f.tests %}{% for text, v in t.answers %}<tr><td>{{ t.label }} {{ loop.index }}. {{ text }}</td><td>{{ v }}</td></tr>{% endfor %}{% endfor %}
+</tbody></table></details>
+{% endblock %}

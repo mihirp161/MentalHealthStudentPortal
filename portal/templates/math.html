@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Screening math{% endblock %}
+{% block content %}
+<h1>Why a flag is not a diagnosis</h1>
+<p>Imagine that 1,000 students answer a screening questionnaire. It catches most of the students who have the condition, but it also flags some students who do not have it.</p>
+<form class="panel" method="get" action="/math/">
+  <div class="grid2" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="field"><label for="prev">How common is the condition, in percent</label><input type="number" id="prev" name="prev" value="{{ '%g'|format(prev) }}" min="0.5" max="90" step="0.5"></div>
+    <div class="field"><label for="sens">Share of real cases it catches, in percent</label><input type="number" id="sens" name="sens" value="{{ '%g'|format(sens) }}" min="50" max="100" step="1"></div>
+    <div class="field"><label for="spec">Share of healthy students it leaves alone, in percent</label><input type="number" id="spec" name="spec" value="{{ '%g'|format(spec) }}" min="50" max="100" step="1"></div>
+  </div>
+  <button class="btn" type="submit">Draw it again</button>
+</form>
+<div class="panel">{{ dots|safe }}
+<div class="legend"><span><i style="background:#0021a5"></i>Flagged, and has the condition ({{ tp }})</span><span><i style="background:#fa4616"></i>Flagged, and does not have it ({{ fp }})</span><span><i style="background:#fff;border:2px solid #0021a5"></i>Not flagged, but has it ({{ fn }})</span><span><i style="background:#dfe2e8"></i>Not flagged, and does not have it ({{ tn }})</span></div></div>
+<p><strong>{{ flagged }} students are flagged.</strong> {{ tp }} of them have the condition and {{ fp }} do not, so a flagged student has a {{ '%.0f'|format(ppv) }} percent chance of really having it. {{ fn }} of the students who were not flagged still have it.</p>
+<h2>The same test in different places</h2>
+<p>The chance that a flag is right depends a lot on how common the condition is, and not only on the quality of the test.</p>
+<table style="max-width:30rem"><thead><tr><th>Condition affects</th><th class="num">A flag is right</th></tr></thead><tbody>{% for p, v in ladder %}<tr><td>{{ p }} in 100 students</td><td class="num">{{ '%.0f'|format(v) }} percent</td></tr>{% endfor %}</tbody></table>
+<h2>What this changes in the design</h2>
+<p>If the portal reported every flagged student, many students who do not have the condition would end up in front of an office that they never chose to tell, so the portal shows the result to the student first and the staff only see a check-in when the student shares it.</p>
+<p class="muted small">The starting values come from a large meta-analysis of the PHQ-9 at a cutoff of 10, with 15 in 100 students who have the condition, so the picture is only an example and it does not measure any campus.</p>
+{% endblock %}

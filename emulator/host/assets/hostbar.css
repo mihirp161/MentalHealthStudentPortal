@@ -1,0 +1,90 @@
+/* Shared look for the project pages (Swamp Services, The Music Box, Pyrotechnic Project, Rail Network Sketchpad and the RSS page).
+   The token names match js/config.js on the personal site, and hostbar.js copies that file's colors over these
+   defaults when it can find it, so retheming the site retheme these pages too. The defaults below are what the
+   pages use when they run on their own, for example the Swamp Services repo without the site around it. */
+:root{
+  --bg:#E4E8DC; --panel:#F7F1E4; --text:#211F1A; --text-dim:#54503F; --heading:#211F1A;
+  --accent:#0B6E6E; --accent2:#084F4F; --border:#8C8468; --card-shadow:rgba(20,15,12,.25);
+  --t1:#7c9cae; --t2:#b7a97c; --t3:#a6432e; --t4:#456f52; --t5:#e5b03c;
+  --font-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-mono:'DM Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace;
+  --rule:rgba(140,132,104,.4);
+  --rule:color-mix(in srgb,var(--border) 40%,transparent);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font-sans);letter-spacing:.01em;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent2)}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+button{font-family:var(--font-sans)}
+
+/* the same colour band as the top and bottom of the site, run in the opposite order at the bottom */
+.band{height:4px;flex:none;background:linear-gradient(90deg,var(--t1) 0 20%,var(--t2) 20% 40%,var(--t3) 40% 60%,var(--t4) 60% 80%,var(--t5) 80% 100%);background-size:33.3334% 100%}
+.band.rev{background-image:linear-gradient(90deg,var(--t5) 0 20%,var(--t4) 20% 40%,var(--t3) 40% 60%,var(--t2) 60% 80%,var(--t1) 80% 100%)}
+
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 32px;flex:1}
+
+/* name on the left (it has the same emoji hover as the site), a way back on the right */
+.top{width:100%;max-width:1320px;margin:0 auto;padding:26px 32px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top .site{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.3;color:var(--heading);text-decoration:none}
+.top .back{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);text-decoration:none}
+.top .back:hover{color:var(--accent2)}
+.top .back::before{content:"";width:15px;height:11px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M14.5 1.5v9M13 6H2M6 2 2 6l4 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M14.5 1.5v9M13 6H2M6 2 2 6l4 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.intro{padding:34px 0 22px}
+h1{font:700 26px/1.3 var(--font-sans);letter-spacing:0;margin:0 0 10px}
+.lede{margin:0 0 14px;color:var(--text-dim)}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin:0;font-size:14px}
+
+/* a left panel and a framed screen, both starting on the same line */
+.stage{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:36px}
+.stage.even{align-items:stretch}
+.panel,.frame{background:var(--panel);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:3px 3px 10px 10px;box-shadow:0 2px 14px var(--card-shadow)}
+.panel{padding:16px 18px 18px;display:flex;flex-direction:column}
+.panel h2{font:600 16px/1.4 var(--font-sans);margin:0 0 4px}
+.hint{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--text-dim)}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:4px;padding:12px 8px;margin:0 -8px;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);font:12px/1.9 var(--font-mono);color:var(--text-dim)}
+.steps h3{font:600 14.5px/1.4 var(--font-sans);margin:0 0 3px;grid-column:2}
+.steps p{margin:0 0 6px;font-size:13px;line-height:1.55;color:var(--text-dim);grid-column:2}
+.steps li>:last-child{margin-bottom:0}
+
+.side{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.side h3{font:500 11px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin:0 0 8px}
+.side p{margin:0;font-size:13px;line-height:1.55;color:var(--text-dim)}
+.side.last{margin-top:auto}
+.stage:not(.even) .side.last{margin-top:14px}
+
+.btn{font-size:12px;line-height:1.5;color:var(--text-dim);background:none;border:1px solid var(--border);border-radius:5px;padding:3px 10px;cursor:pointer;text-decoration:none;display:inline-block;transition:color .15s,border-color .15s,background .15s}
+.btn:hover{color:var(--text);border-color:var(--text-dim)}
+.btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+
+.device{min-width:0;position:sticky;top:16px}
+.stage.even .device{position:static}
+.frame{width:100%;overflow:hidden}
+.screen{position:relative;background:#fff;height:min(78vh,780px);min-height:520px}
+.screen iframe{width:100%;height:100%;border:0;display:block;background:#fff;transition:opacity .18s}
+.stage.even .screen{height:min(80vh,820px)}
+
+.how{padding:16px 0 8px}
+.how h2{font:600 18px/1.4 var(--font-sans);margin:0 0 12px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.how p{margin:0 0 14px}
+.foot{width:100%;max-width:1320px;margin:0 auto;padding:12px 32px 40px;font:12px/1.7 var(--font-mono);color:var(--text-dim)}
+.foot p{margin:0}
+
+@media (max-width:1040px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .device,.stage.even .device{position:relative;top:0;order:-1}
+  .stage.even .screen{height:min(72vh,640px)}
+}
+@media (max-width:560px){
+  .wrap,.top,.foot{padding-left:16px;padding-right:16px}
+  .screen,.stage.even .screen{min-height:480px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

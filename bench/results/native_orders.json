@@ -1,0 +1,244 @@
+{
+ "experiment": "orders",
+ "machine": {
+  "python": "3.12.3",
+  "implementation": "CPython",
+  "platform": "linux",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "machine": "x86_64"
+ },
+ "seconds": 31.46473503112793,
+ "data": [
+  {
+   "impl": "fixed",
+   "order": 2,
+   "n": 99999,
+   "build_s": 0.6656796989999805,
+   "lookup_us": {
+    "median": 2.6591780000046583,
+    "min": 2.316390999999385,
+    "max": 2.8033596000000216
+   },
+   "height": 13,
+   "nodes": 57077
+  },
+  {
+   "impl": "fixed",
+   "order": 3,
+   "n": 99999,
+   "build_s": 0.5551321140000027,
+   "lookup_us": {
+    "median": 1.7175338000015472,
+    "min": 1.5999670000041988,
+    "max": 1.9738710000012816
+   },
+   "height": 9,
+   "nodes": 31285
+  },
+  {
+   "impl": "fixed",
+   "order": 4,
+   "n": 99999,
+   "build_s": 0.32064549599999737,
+   "lookup_us": {
+    "median": 1.4359423999962928,
+    "min": 1.4172787999996217,
+    "max": 1.5682045999994898
+   },
+   "height": 7,
+   "nodes": 21696
+  },
+  {
+   "impl": "fixed",
+   "order": 8,
+   "n": 99999,
+   "build_s": 0.29786362999999483,
+   "lookup_us": {
+    "median": 1.0879954000017733,
+    "min": 1.0641200000009121,
+    "max": 1.140701799999988
+   },
+   "height": 5,
+   "nodes": 9793
+  },
+  {
+   "impl": "fixed",
+   "order": 16,
+   "n": 99999,
+   "build_s": 0.2241637859999912,
+   "lookup_us": {
+    "median": 0.9258525999996436,
+    "min": 0.9096746000011535,
+    "max": 0.9593434000009893
+   },
+   "height": 4,
+   "nodes": 4744
+  },
+  {
+   "impl": "fixed",
+   "order": 32,
+   "n": 99999,
+   "build_s": 0.18992767899999308,
+   "lookup_us": {
+    "median": 0.8063154000012673,
+    "min": 0.784470999997211,
+    "max": 0.8298083999989103
+   },
+   "height": 3,
+   "nodes": 2313
+  },
+  {
+   "impl": "fixed",
+   "order": 64,
+   "n": 99999,
+   "build_s": 0.16358110799998826,
+   "lookup_us": {
+    "median": 0.8061350000048151,
+    "min": 0.7936255999993591,
+    "max": 0.8374978000006195
+   },
+   "height": 3,
+   "nodes": 1111
+  },
+  {
+   "impl": "fixed",
+   "order": 128,
+   "n": 99999,
+   "build_s": 0.17075779600000374,
+   "lookup_us": {
+    "median": 1.068375600004856,
+    "min": 0.8782929999995304,
+    "max": 1.2241308000000117
+   },
+   "height": 3,
+   "nodes": 533
+  },
+  {
+   "impl": "fixed",
+   "order": 250,
+   "n": 99999,
+   "build_s": 0.20547078299998134,
+   "lookup_us": {
+    "median": 1.083834400003525,
+    "min": 0.6872778000001745,
+    "max": 1.085118399998919
+   },
+   "height": 2,
+   "nodes": 257
+  },
+  {
+   "impl": "fixed",
+   "order": 500,
+   "n": 99999,
+   "build_s": 0.16889171399998304,
+   "lookup_us": {
+    "median": 0.6758782000019892,
+    "min": 0.6644488000006277,
+    "max": 0.8253526000032707
+   },
+   "height": 2,
+   "nodes": 129
+  },
+  {
+   "impl": "fixed",
+   "order": 1000,
+   "n": 99999,
+   "build_s": 0.1964958429999797,
+   "lookup_us": {
+    "median": 0.7437528000025395,
+    "min": 0.7126939999977822,
+    "max": 0.7718104000048243
+   },
+   "height": 2,
+   "nodes": 65
+  },
+  {
+   "impl": "original",
+   "order": 16,
+   "n": 99999,
+   "error": "IndexError",
+   "inserted_before_error": 739
+  },
+  {
+   "impl": "original",
+   "order": 32,
+   "n": 99999,
+   "error": "IndexError",
+   "inserted_before_error": 3062
+  },
+  {
+   "impl": "original",
+   "order": 64,
+   "n": 99999,
+   "error": "IndexError",
+   "inserted_before_error": 12087
+  },
+  {
+   "impl": "original",
+   "order": 128,
+   "n": 99999,
+   "error": "IndexError",
+   "inserted_before_error": 46269
+  },
+  {
+   "impl": "original",
+   "order": 250,
+   "n": 99999,
+   "build_s": 2.3798568750000015,
+   "height": 2,
+   "lookup_us": {
+    "median": 24.340499400000226,
+    "min": 24.104773400000568,
+    "max": 24.747978000004878
+   }
+  },
+  {
+   "impl": "original",
+   "order": 350,
+   "n": 99999,
+   "build_s": 2.6635409010000046,
+   "height": 2,
+   "lookup_us": {
+    "median": 25.736827999998013,
+    "min": 25.40269940000144,
+    "max": 28.34801139999854
+   }
+  },
+  {
+   "impl": "original",
+   "order": 500,
+   "n": 99999,
+   "build_s": 3.610441154,
+   "height": 2,
+   "lookup_us": {
+    "median": 42.75019280000265,
+    "min": 38.798968800000466,
+    "max": 59.838164400002825
+   }
+  },
+  {
+   "impl": "original",
+   "order": 750,
+   "n": 99999,
+   "build_s": 5.311417876000007,
+   "height": 2,
+   "lookup_us": {
+    "median": 46.003402399998095,
+    "min": 45.217903200000364,
+    "max": 46.42923359999713
+   }
+  },
+  {
+   "impl": "original",
+   "order": 1000,
+   "n": 99999,
+   "build_s": 7.000329549000014,
+   "height": 2,
+   "lookup_us": {
+    "median": 83.72327580000274,
+    "min": 77.63753019999626,
+    "max": 89.29977939999958
+   }
+  }
+ ]
+}
