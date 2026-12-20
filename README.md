@@ -92,6 +92,16 @@ node emulator/test_host.mjs emulator/host <folder with pyodide.mjs> dist/portal-
 
 The two tests run the bundle inside the real Pyodide runtime in Node.js, and the second one loads the host page in jsdom with a stand-in worker. Neither of them replaces a look in a real browser. `emulator/make_preview.py` and `emulator/make_figure_callback.py` draw the two portal screenshots of the post inside the same browser frame (`emulator/frame.py`).
 
+## Accolades
+
+*Our project was nominated to the Top Projects list out of 450+ online student classes.*
+
+![image](https://user-images.githubusercontent.com/47681434/236592750-0483cd12-b6a3-488f-8af2-a346eedbf1e1.png)
+
+*Our project was citated in [A Data-Oriented Academic Burnout Monitoring and Assessment System Based on Student Academic Behavior](https://www.researchgate.net/publication/403691127_A_Data-Oriented_Academic_Burnout_Monitoring_and_Assessment_System_Based_on_Student_Academic_Behavior) ([pdf in the repo](https://github.com/mihirp161/MentalHealthStudentPortal/blob/main/accolades/IJIRT194282_PAPER.pdf)).*
+
+<img width="1235" height="672" alt="ResearchGate" src="https://github.com/user-attachments/assets/145e2a8a-03b6-43fd-bfdb-daba4ea1a20f" />
+
 ## License
 
 Unlicense, which puts the code in the public domain. The full text is in the LICENSE file.
